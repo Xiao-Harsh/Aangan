@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Properties — Alder &amp; Co. Architectural Realty</title>
+  <meta name="description" content="Browse architectural houses, Tribeca lofts, historic West Village townhouses, and coastal villas curated by Alder & Co.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-root="..">
+  <header id="site-header"></header>
+
+  <main>
+    <!-- Page Header -->
+    <section class="page-header">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <span>Properties</span>
+        </nav>
+        <div class="page-header__row">
+          <div class="page-header__copy">
+            <span class="eyebrow">Active Listings</span>
+            <h1 class="heading-lg">Architectural Directory</h1>
+            <p class="lead-text">
+              Explore residences currently represented across New York, Los Angeles, San Francisco, Seattle, Austin, and the Hudson Valley.
+            </p>
+          </div>
+          <a class="btn btn--outline" href="contact.html">Request Off-Market Access</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catalog Toolbar & Grid -->
+    <section class="section section--compact">
+      <div class="container">
+        <div class="catalog-toolbar" role="region" aria-label="Filter and sort properties">
+          <div class="catalog-filters">
+            <div class="field field--wide">
+              <label class="field__label" for="filter-query">Search</label>
+              <input
+                class="input"
+                type="search"
+                id="filter-query"
+                placeholder="Neighborhood, street, architect, or keyword"
+                autocomplete="off"
+              >
+            </div>
+            <div class="field">
+              <label class="field__label" for="filter-location">Location</label>
+              <select class="select" id="filter-location">
+                <option value="all">All Locations</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="filter-type">Property Type</label>
+              <select class="select" id="filter-type">
+                <option value="all">All Property Types</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="filter-price">Price Range</label>
+              <select class="select" id="filter-price">
+                <option value="all">Any Price</option>
+                <option value="under-2m">Under $2,000,000</option>
+                <option value="2m-3.5m">$2,000,000 – $3,500,000</option>
+                <option value="3.5m-5m">$3,500,000 – $5,000,000</option>
+                <option value="5m-plus">$5,000,000+</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field__label" for="filter-beds">Bedrooms</label>
+              <select class="select" id="filter-beds">
+                <option value="all">Any Bedrooms</option>
+                <option value="2">2+ Bedrooms</option>
+                <option value="3">3+ Bedrooms</option>
+                <option value="4">4+ Bedrooms</option>
+                <option value="5">5+ Bedrooms</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="catalog-meta-row">
+            <div class="catalog-results-count tabular" id="catalog-results-count">
+              Showing <strong>12</strong> of 12 architectural residences
+            </div>
+            <div class="catalog-controls-right">
+              <button class="saved-toggle-btn" type="button" id="filter-saved-toggle" aria-pressed="false">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+                <span>Saved Only (<span class="tabular" id="filter-saved-count">0</span>)</span>
+              </button>
+              <div class="sort-inline">
+                <label for="filter-sort">Sort by</label>
+                <select class="select" id="filter-sort">
+                  <option value="featured">Featured Collection</option>
+                  <option value="price-asc">Price: Low to High</option>
+                  <option value="price-desc">Price: High to Low</option>
+                  <option value="area-desc">Area: Largest First</option>
+                  <option value="newest">Year Built: Newest</option>
+                </select>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="active-chips" id="active-filter-chips" aria-live="polite"></div>
+
+        <div class="property-grid" id="catalog-property-grid"></div>
+
+        <div class="empty-state" id="catalog-empty-state" hidden>
+          <h2 class="empty-state__title">No matching residences found</h2>
+          <p class="empty-state__copy">
+            Try widening your price bracket, selecting a neighboring market, or clearing active filters to view all curated properties.
+          </p>
+          <button class="btn btn--primary" type="button" id="empty-reset-btn">Reset All Filters</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script defer src="../js/data.js"></script>
+  <script defer src="../js/storage.js"></script>
+  <script defer src="../js/components.js"></script>
+  <script defer src="../js/properties.js"></script>
+</body>
+</html>

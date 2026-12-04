@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alder &amp; Co. — Architectural Real Estate &amp; Curated Residences</title>
+  <meta name="description" content="An independent residential advisory presenting architect-designed homes, historic townhouses, and light-filled lofts across six North American markets.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body data-root=".">
+  <header id="site-header"></header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" aria-label="Featured architectural showcase">
+      <div class="hero__media-wrap">
+        <img
+          class="hero__img"
+          src="assets/images/photo-01.jpg"
+          alt="Contemporary cedar, blackened steel, and glass courtyard residence framed by a mature tree at twilight"
+        >
+        <div class="hero__scrim" aria-hidden="true"></div>
+        <div class="container hero__content">
+          <span class="eyebrow hero__eyebrow">Curated Architectural Residences</span>
+          <h1 class="heading-xl hero__title">
+            Spaces defined by <em>light</em>, proportion, and permanence.
+          </h1>
+          <p class="hero__subtitle">
+            Representing singular modernist homes, restored cast-iron lofts, and landmarked townhouses across New York, California, Seattle, and Austin.
+          </p>
+        </div>
+      </div>
+
+      <!-- Docked Search Bar -->
+      <div class="container hero-search-dock">
+        <form class="search-bar" id="hero-search-form" aria-label="Search properties">
+          <div class="field search-bar__field">
+            <label class="field__label" for="hero-location">Location</label>
+            <select class="select" id="hero-location" name="location">
+              <option value="all">All Locations</option>
+            </select>
+          </div>
+          <div class="field search-bar__field">
+            <label class="field__label" for="hero-type">Property Type</label>
+            <select class="select" id="hero-type" name="type">
+              <option value="all">All Property Types</option>
+            </select>
+          </div>
+          <div class="field search-bar__field">
+            <label class="field__label" for="hero-price">Price Range</label>
+            <select class="select" id="hero-price" name="price">
+              <option value="all">Any Price</option>
+              <option value="under-2m">Under $2,000,000</option>
+              <option value="2m-3.5m">$2,000,000 – $3,500,000</option>
+              <option value="3.5m-5m">$3,500,000 – $5,000,000</option>
+              <option value="5m-plus">$5,000,000+</option>
+            </select>
+          </div>
+          <button class="btn btn--primary search-bar__submit" type="submit">
+            Search Properties
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Portfolio Metrics Strip -->
+    <section class="metrics-strip" aria-label="Portfolio overview">
+      <div class="container metrics-grid">
+        <div class="metric-item">
+          <span class="metric-item__value tabular" id="stat-total-listings">12</span>
+          <span class="metric-item__label">Active Architectural Listings</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-item__value tabular">6</span>
+          <span class="metric-item__label">Regional Advisory Markets</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-item__value tabular" id="stat-median-price">$3.95M</span>
+          <span class="metric-item__label">Median Residence Valuation</span>
+        </div>
+        <div class="metric-item">
+          <span class="metric-item__value">Private</span>
+          <span class="metric-item__label">By-Appointment Showings</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Listings -->
+    <section class="section" aria-labelledby="featured-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__copy">
+            <span class="eyebrow">Curated Portfolio</span>
+            <h2 class="heading-lg" id="featured-heading">Selected Residences</h2>
+            <p class="lead-text">
+              Each property in our collection is evaluated for natural daylight, material honesty, and lasting spatial integrity.
+            </p>
+          </div>
+          <a class="link-arrow" href="pages/properties.html">
+            <span>View all properties</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+
+        <div class="filter-tabs" id="home-collection-tabs" role="tablist" aria-label="Filter featured collection">
+          <button class="filter-tab is-active" type="button" data-collection="featured">Featured</button>
+          <button class="filter-tab" type="button" data-collection="modernist">Modernist Houses</button>
+          <button class="filter-tab" type="button" data-collection="lofts">Urban Lofts</button>
+          <button class="filter-tab" type="button" data-collection="townhouses">Townhouses &amp; Estates</button>
+          <button class="filter-tab" type="button" data-collection="penthouses">Villas &amp; Penthouses</button>
+        </div>
+
+        <div class="property-grid" id="home-featured-grid"></div>
+      </div>
+    </section>
+
+    <!-- Editorial Advisory Practice -->
+    <section class="section section--subtle" aria-labelledby="practice-heading">
+      <div class="container editorial-split">
+        <div class="editorial-split__media">
+          <img
+            src="assets/images/photo-03.jpg"
+            alt="Sunlit architectural living space with timber-clad feature wall and floor-to-ceiling sliding glass terrace doors"
+            loading="lazy"
+          >
+        </div>
+        <div class="editorial-split__body">
+          <span class="eyebrow">The Practice</span>
+          <h2 class="heading-lg" id="practice-heading">Representation rooted in architectural literacy.</h2>
+          <p class="lead-text">
+            Unlike high-volume brokerages, Alder &amp; Co. accepts a selective roster of residences each season. We document every listing through full architectural essays, measured provenance, and unhurried private appointments.
+          </p>
+          <div class="editorial-points">
+            <div>
+              <h3 class="editorial-point__title">Architectural Curation</h3>
+              <p class="editorial-point__desc">Every home is vetted for daylight orientation, proportion, and craft.</p>
+            </div>
+            <div>
+              <h3 class="editorial-point__title">Discreet Advisory</h3>
+              <p class="editorial-point__desc">Direct access to senior partners across New York, California, Seattle, and Austin.</p>
+            </div>
+          </div>
+          <div>
+            <a class="link-arrow" href="pages/about.html">
+              <span>About our advisory</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Markets Directory -->
+    <section class="section" aria-labelledby="markets-heading">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-header__copy">
+            <span class="eyebrow">Regional Desks</span>
+            <h2 class="heading-lg" id="markets-heading">Six Markets, One Standard</h2>
+            <p class="lead-text">Explore active listings curated by regional architectural context.</p>
+          </div>
+          <a class="link-arrow" href="pages/properties.html">
+            <span>Browse complete index</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
+          </a>
+        </div>
+        <div class="market-grid" id="home-markets-grid"></div>
+      </div>
+    </section>
+
+    <!-- Quiet Selling / Valuation Callout -->
+    <section class="section section--compact section--surface" aria-labelledby="sell-cta-heading">
+      <div class="container section-header" style="margin-bottom:0; align-items:center;">
+        <div class="section-header__copy">
+          <span class="eyebrow">Private Representation</span>
+          <h2 class="heading-md" id="sell-cta-heading">Considering the sale of an architect-designed home?</h2>
+          <p class="muted-text">Arrange a confidential market appraisal with one of our regional partners.</p>
+        </div>
+        <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+          <a class="btn btn--primary" href="pages/contact.html?intent=Valuation">Request a Valuation</a>
+          <a class="btn btn--outline" href="pages/properties.html">Explore Listings</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script defer src="js/data.js"></script>
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/components.js"></script>
+  <script defer src="js/home.js"></script>
+</body>
+</html>
