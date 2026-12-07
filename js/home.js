@@ -1,5 +1,5 @@
 /**
- * Alder & Co. — Home Page Controller
+ * Aangan & Co. — Home Page Controller
  */
 (function (global) {
   'use strict';

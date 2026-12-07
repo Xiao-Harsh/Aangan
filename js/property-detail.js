@@ -1,5 +1,5 @@
 /**
- * Alder & Co. — Property Details Page Controller
+ * Aangan & Co. — Property Details Page Controller
  * Renders property dossier, interactive gallery & lightbox, mortgage calculator,
  * viewing request form, and similar residences.
  */
@@ -32,7 +32,7 @@
       return;
     }
 
-    document.title = property.title + ' — Alder & Co.';
+    document.title = property.title + ' — Aangan & Co.';
 
     var advisor = EstReal.data.advisors[property.advisorId] || EstReal.data.advisors.clara;
     var saved = EstReal.storage.isFavorite(property.id);

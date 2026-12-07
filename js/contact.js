@@ -1,5 +1,5 @@
 /**
- * Alder & Co. — Contact Page Controller
+ * Aangan & Co. — Contact Page Controller
  */
 (function (global) {
   'use strict';

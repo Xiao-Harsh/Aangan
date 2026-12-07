@@ -1,5 +1,5 @@
 /**
- * Alder & Co. — Client-side persistence layer (localStorage).
+ * Aangan & Co. — Client-side persistence layer (localStorage).
  * Manages favourite properties, local user accounts/sessions, and inquiry logs
  * without any external backend. Safe against restricted storage environments.
  */
@@ -9,18 +9,18 @@
   var EstReal = (global.EstReal = global.EstReal || {});
 
   var KEYS = {
-    FAVORITES: 'alder_favorites_v1',
-    USERS: 'alder_users_v1',
-    SESSION: 'alder_session_v1',
-    INQUIRIES: 'alder_inquiries_v1',
-    NEWSLETTER: 'alder_newsletter_v1'
+    FAVORITES: 'Aangan_favorites_v1',
+    USERS: 'Aangan_users_v1',
+    SESSION: 'Aangan_session_v1',
+    INQUIRIES: 'Aangan_inquiries_v1',
+    NEWSLETTER: 'Aangan_newsletter_v1'
   };
 
   var DEMO_USER = {
     id: 'usr-claire',
     name: 'Claire Bennett',
-    email: 'claire.bennett@alderclient.com',
-    password: 'AlderDemo2026',
+    email: 'claire.bennett@Aanganclient.com',
+    password: 'AanganDemo2026',
     city: 'New York',
     joinedAt: '2026-09-14'
   };

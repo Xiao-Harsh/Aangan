@@ -1,4 +1,4 @@
-# Alder & Co. — Real Estate Property Listing Portal
+# Aangan & Co. — Real Estate Property Listing Portal
 
 A modern, minimal real estate property listing portal built with **HTML5**, **CSS3**, and **vanilla JavaScript**, featuring local architectural photography, client-side filtering, saved properties, and dedicated multi-page views without any backend or external frameworks.
 
@@ -75,7 +75,7 @@ Then visit `http://localhost:8000/index.html`.
 
 ## Demo Client Access & Local Storage
 
-- On `pages/login.html`, click **Sign In With Demo Client Account** (or use `claire.bennett@alderclient.com` / `AlderDemo2026`).
+- On `pages/login.html`, click **Sign In With Demo Client Account** (or use `claire.bennett@Aanganclient.com` / `AanganDemo2026`).
 - You can also register a new local account directly via the **Create Account** tab.
 - Favourites, user accounts, sessions, newsletter sign-ups, and submitted viewing inquiries are persisted locally in the browser via `localStorage` (`js/storage.js`).
 

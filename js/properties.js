@@ -1,5 +1,5 @@
 /**
- * Alder & Co. — Properties Catalog Page Controller
+ * Aangan & Co. — Properties Catalog Page Controller
  * Handles multi-criteria filtering, sorting, saved-only view, active chips, and URL query sync.
  */
 (function (global) {

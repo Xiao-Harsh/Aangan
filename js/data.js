@@ -1,5 +1,5 @@
 /**
- * Alder & Co. — Curated Architectural Property Dataset & Regional Advisory Metadata
+ * Aangan & Co. — Curated Architectural Property Dataset & Regional Advisory Metadata
  */
 (function (global) {
   'use strict';
@@ -14,7 +14,7 @@
       title: 'Senior Partner, Northeast Architectural Portfolio',
       office: 'New York · Mercer Street Studio',
       phone: '+1 (212) 555-0148',
-      email: 'clara@alderandco.example',
+      email: 'clara@Aanganandco.example',
       bio: 'Former architectural historian specializing in Tribeca cast-iron conversions, West Village Federal townhouses, and Hudson Valley modernist retreats.'
     },
     julian: {
@@ -24,7 +24,7 @@
       title: 'Principal Advisor, West Coast Modernism',
       office: 'Los Angeles & San Francisco',
       phone: '+1 (310) 555-0192',
-      email: 'julian@alderandco.example',
+      email: 'julian@Aanganandco.example',
       bio: 'Advises collectors and buyers on mid-century post-and-beam homes, coastal courtyard villas, and hillside residences across California.'
     },
     marcus: {
@@ -34,7 +34,7 @@
       title: 'Director, Pacific Northwest & Hill Country',
       office: 'Seattle & Austin',
       phone: '+1 (206) 555-0174',
-      email: 'marcus@alderandco.example',
+      email: 'marcus@Aanganandco.example',
       bio: 'Focuses on site-responsive timber, limestone, and glass residences designed with regional craft studios in Seattle and Austin.'
     }
   };
@@ -633,21 +633,21 @@
       address: '142 Mercer Street, 2nd Floor, New York, NY 10012',
       hours: 'Monday – Saturday, 9:30 AM – 6:00 PM',
       phone: '+1 (212) 555-0148',
-      email: 'newyork@alderandco.example'
+      email: 'newyork@Aanganandco.example'
     },
     {
       city: 'Los Angeles — West Coast Studio',
       address: '1108 Abbot Kinney Blvd, Suite B, Venice, CA 90291',
       hours: 'Monday – Saturday, 10:00 AM – 6:00 PM',
       phone: '+1 (310) 555-0192',
-      email: 'losangeles@alderandco.example'
+      email: 'losangeles@Aanganandco.example'
     },
     {
       city: 'Seattle — Pacific Northwest Desk',
       address: '1904 E Madison Street, Seattle, WA 98122',
       hours: 'By private appointment, Tuesday – Saturday',
       phone: '+1 (206) 555-0174',
-      email: 'seattle@alderandco.example'
+      email: 'seattle@Aanganandco.example'
     }
   ];
 

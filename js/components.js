@@ -1,5 +1,5 @@
 /**
- * Alder & Co. — Shared UI Components, Navigation, Property Cards & Notifications
+ * Aangan & Co. — Shared UI Components, Navigation, Property Cards & Notifications
  */
 (function (global) {
   'use strict';
@@ -135,10 +135,10 @@
       '<div class="container nav-bar">' +
       '  <a class="brand-logo" href="' +
       homeUrl() +
-      '" aria-label="Alder and Co. Home">' +
+      '" aria-label="Aangan and Co. Home">' +
       ICONS.logo +
       '    <span class="brand-logo__text">' +
-      '      <span class="brand-logo__name">Alder &amp; Co.</span>' +
+      '      <span class="brand-logo__name">Aangan &amp; Co.</span>' +
       '      <span class="brand-logo__sub">Architectural Realty</span>' +
       '    </span>' +
       '  </a>' +
@@ -197,7 +197,7 @@
       '">' +
       ICONS.logo +
       '      <span class="brand-logo__text">' +
-      '        <span class="brand-logo__name">Alder &amp; Co.</span>' +
+      '        <span class="brand-logo__name">Aangan &amp; Co.</span>' +
       '      </span>' +
       '    </a>' +
       '    <button class="mobile-drawer__close" type="button" id="mobile-menu-close" aria-label="Close navigation menu">' +
@@ -336,7 +336,7 @@
       '">' +
       ICONS.logo +
       '        <span class="brand-logo__text">' +
-      '          <span class="brand-logo__name" style="color:var(--ink-on-dark);">Alder &amp; Co.</span>' +
+      '          <span class="brand-logo__name" style="color:var(--ink-on-dark);">Aangan &amp; Co.</span>' +
       '          <span class="brand-logo__sub" style="color:var(--ink-on-dark-muted);">Architectural Realty</span>' +
       '        </span>' +
       '      </a>' +
@@ -412,7 +412,7 @@
       '    </div>' +
       '  </div>' +
       '  <div class="footer-bottom">' +
-      '    <p>&copy; 2026 Alder &amp; Co. Architectural Realty LLC. Licensed Brokerage · Equal Housing Opportunity.</p>' +
+      '    <p>&copy; 2026 Aangan &amp; Co. Architectural Realty LLC. Licensed Brokerage · Equal Housing Opportunity.</p>' +
       '    <p>New York · Los Angeles · San Francisco · Seattle · Austin</p>' +
       '  </div>' +
       '</div>';
@@ -430,7 +430,7 @@
         }
         EstReal.storage.subscribeNewsletter(val);
         input.value = '';
-        showToast('Subscribed to Alder & Co. weekly property dispatches.');
+        showToast('Subscribed to Aangan & Co. weekly property dispatches.');
       });
     }
   }

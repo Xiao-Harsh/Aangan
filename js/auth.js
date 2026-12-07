@@ -1,5 +1,5 @@
 /**
- * Alder & Co. — Login, Registration & Authenticated Client Portfolio Controller
+ * Aangan & Co. — Login, Registration & Authenticated Client Portfolio Controller
  */
 (function (global) {
   'use strict';
