@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Properties — Aangan &amp; Co. Architectural Realty</title>
-  <meta name="description" content="Browse architectural houses, Tribeca lofts, historic West Village townhouses, and coastal villas curated by Aangan & Co.">
+  <title>Properties — Aangan &amp; Co.</title>
+  <meta name="description" content="Browse curated bungalows, coastal villas, apartments, and penthouses across Mumbai, New Delhi, Bengaluru, Goa, Alibaug, and Hyderabad.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -25,9 +25,9 @@
         <div class="page-header__row">
           <div class="page-header__copy">
             <span class="eyebrow">Active Listings</span>
-            <h1 class="heading-lg">Architectural Directory</h1>
+            <h1 class="heading-lg">Property Directory</h1>
             <p class="lead-text">
-              Explore residences currently represented across New York, Los Angeles, San Francisco, Seattle, Austin, and the Hudson Valley.
+              Explore residences currently represented across Mumbai, New Delhi, Bengaluru, Goa, Alibaug, and Hyderabad.
             </p>
           </div>
           <a class="btn btn--outline" href="contact.html">Request Off-Market Access</a>
@@ -46,7 +46,7 @@
                 class="input"
                 type="search"
                 id="filter-query"
-                placeholder="Neighborhood, street, architect, or keyword"
+                placeholder="Neighbourhood, street, architect, or keyword"
                 autocomplete="off"
               >
             </div>
@@ -63,13 +63,13 @@
               </select>
             </div>
             <div class="field">
-              <label class="field__label" for="filter-price">Price Range</label>
+              <label class="field__label" for="filter-price">Budget</label>
               <select class="select" id="filter-price">
                 <option value="all">Any Price</option>
-                <option value="under-2m">Under $2,000,000</option>
-                <option value="2m-3.5m">$2,000,000 – $3,500,000</option>
-                <option value="3.5m-5m">$3,500,000 – $5,000,000</option>
-                <option value="5m-plus">$5,000,000+</option>
+                <option value="under-10cr">Under ₹10 Cr</option>
+                <option value="10cr-18cr">₹10 Cr – ₹18 Cr</option>
+                <option value="18cr-30cr">₹18 Cr – ₹30 Cr</option>
+                <option value="30cr-plus">₹30 Cr+</option>
               </select>
             </div>
             <div class="field">
@@ -86,7 +86,7 @@
 
           <div class="catalog-meta-row">
             <div class="catalog-results-count tabular" id="catalog-results-count">
-              Showing <strong>12</strong> of 12 architectural residences
+              Showing <strong>12</strong> of 12 residences
             </div>
             <div class="catalog-controls-right">
               <button class="saved-toggle-btn" type="button" id="filter-saved-toggle" aria-pressed="false">
@@ -114,7 +114,7 @@
         <div class="empty-state" id="catalog-empty-state" hidden>
           <h2 class="empty-state__title">No matching residences found</h2>
           <p class="empty-state__copy">
-            Try widening your price bracket, selecting a neighboring market, or clearing active filters to view all curated properties.
+            Try adjusting your price bracket, selecting a nearby city, or clearing active filters to view all listings.
           </p>
           <button class="btn btn--primary" type="button" id="empty-reset-btn">Reset All Filters</button>
         </div>

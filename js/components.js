@@ -229,7 +229,7 @@
       '  </a>' +
       '  <a class="btn btn--primary btn--full" href="' +
       pageUrl('contact.html') +
-      '">Schedule a Private Viewing</a>' +
+      '">Schedule a Site Visit</a>' +
       '</div>';
 
     document.body.appendChild(backdrop);
@@ -320,11 +320,23 @@
     var host = document.getElementById('site-footer');
     if (!host) return;
 
-    var propPage = pageUrl('property.html');
     var propsPage = pageUrl('properties.html');
     var aboutPage = pageUrl('about.html');
     var contactPage = pageUrl('contact.html');
     var loginPage = pageUrl('login.html');
+    var marketsHtml = EstReal.data.markets
+      .map(function (m) {
+        return (
+          '<li><a href="' +
+          propsPage +
+          '?location=' +
+          encodeURIComponent(m.city) +
+          '">' +
+          escapeHtml(m.city) +
+          '</a></li>'
+        );
+      })
+      .join('');
 
     host.className = 'site-footer';
     host.innerHTML =
@@ -340,10 +352,10 @@
       '          <span class="brand-logo__sub" style="color:var(--ink-on-dark-muted);">Architectural Realty</span>' +
       '        </span>' +
       '      </a>' +
-      '      <p class="footer-brand__desc">An independent residential advisory representing residences of architectural clarity, craft, and enduring character across North America.</p>' +
+      '      <p class="footer-brand__desc">An independent residential advisory representing bungalows, coastal villas, and city residences across India.</p>' +
       '      <form class="footer-newsletter" id="footer-newsletter-form" novalidate>' +
-      '        <label class="sr-only" for="footer-newsletter-email">Email for private dispatches</label>' +
-      '        <input class="input" type="email" id="footer-newsletter-email" placeholder="Receive new architectural listings" required>' +
+      '        <label class="sr-only" for="footer-newsletter-email">Email for listing updates</label>' +
+      '        <input class="input" type="email" id="footer-newsletter-email" placeholder="Enter email for listing alerts" required>' +
       '        <button class="btn btn--light btn--sm" type="submit">Join</button>' +
       '      </form>' +
       '    </div>' +
@@ -355,39 +367,22 @@
       '">All Properties</a></li>' +
       '        <li><a href="' +
       propsPage +
-      '?type=House">Architectural Houses</a></li>' +
+      '?type=Bungalow">Independent Bungalows</a></li>' +
       '        <li><a href="' +
       propsPage +
-      '?type=Loft">Urban Lofts</a></li>' +
+      '?type=Villa">Coastal &amp; Pool Villas</a></li>' +
       '        <li><a href="' +
       propsPage +
-      '?type=Townhouse">Historic Townhouses</a></li>' +
+      '?type=Apartment">City Apartments</a></li>' +
       '        <li><a href="' +
       propsPage +
-      '?type=Penthouse">Penthouses &amp; Villas</a></li>' +
+      '?type=Penthouse">Sky Penthouses</a></li>' +
       '      </ul>' +
       '    </div>' +
       '    <div>' +
       '      <h3 class="footer-col__title">Markets</h3>' +
       '      <ul class="footer-col__links">' +
-      '        <li><a href="' +
-      propsPage +
-      '?location=New%20York">New York</a></li>' +
-      '        <li><a href="' +
-      propsPage +
-      '?location=Los%20Angeles">Los Angeles</a></li>' +
-      '        <li><a href="' +
-      propsPage +
-      '?location=San%20Francisco">San Francisco</a></li>' +
-      '        <li><a href="' +
-      propsPage +
-      '?location=Seattle">Seattle</a></li>' +
-      '        <li><a href="' +
-      propsPage +
-      '?location=Austin">Austin</a></li>' +
-      '        <li><a href="' +
-      propsPage +
-      '?location=Hudson%20Valley">Hudson Valley</a></li>' +
+      marketsHtml +
       '      </ul>' +
       '    </div>' +
       '    <div>' +
@@ -395,7 +390,7 @@
       '      <ul class="footer-col__links">' +
       '        <li><a href="' +
       aboutPage +
-      '">About the Practice</a></li>' +
+      '">About Us</a></li>' +
       '        <li><a href="' +
       contactPage +
       '">Contact &amp; Studios</a></li>' +
@@ -412,8 +407,8 @@
       '    </div>' +
       '  </div>' +
       '  <div class="footer-bottom">' +
-      '    <p>&copy; 2026 Aangan &amp; Co. Architectural Realty LLC. Licensed Brokerage · Equal Housing Opportunity.</p>' +
-      '    <p>New York · Los Angeles · San Francisco · Seattle · Austin</p>' +
+      '    <p>&copy; 2026 Aangan &amp; Co. Private Limited · RERA-Compliant Residential Advisory.</p>' +
+      '    <p>Mumbai · New Delhi · Bengaluru · Goa · Alibaug · Hyderabad</p>' +
       '  </div>' +
       '</div>';
 
@@ -430,7 +425,7 @@
         }
         EstReal.storage.subscribeNewsletter(val);
         input.value = '';
-        showToast('Subscribed to Aangan & Co. weekly property dispatches.');
+        showToast('Subscribed to Aangan & Co. listing updates.');
       });
     }
   }
@@ -482,7 +477,7 @@
       escapeHtml(property.neighborhood + ' · ' + property.city) +
       '</span>' +
       '      <span class="property-card__price tabular">' +
-      escapeHtml(EstReal.data.formatPrice(property.price)) +
+      escapeHtml(EstReal.data.formatPriceShort(property.price)) +
       '</span>' +
       '    </div>' +
       '    <h3 class="property-card__title">' +

@@ -34,7 +34,7 @@
 
     document.title = property.title + ' — Aangan & Co.';
 
-    var advisor = EstReal.data.advisors[property.advisorId] || EstReal.data.advisors.clara;
+    var advisor = EstReal.data.advisors[property.advisorId] || EstReal.data.advisors.meera;
     var saved = EstReal.storage.isFavorite(property.id);
     var ppsf = Math.round(property.price / property.areaSqFt);
     var user = EstReal.storage.getCurrentUser();
@@ -169,7 +169,7 @@
       '          </div>' +
       '          <div class="detail-header__price-wrap">' +
       '            <div class="detail-header__price tabular">' +
-      esc(EstReal.data.formatPrice(property.price)) +
+      esc(EstReal.data.formatPriceShort(property.price)) +
       '</div>' +
       '            <div class="detail-header__ppsf tabular">' +
       esc(EstReal.data.formatPrice(ppsf)) +
@@ -191,7 +191,7 @@
       '</span>' +
       '        </div>' +
       '        <div class="detail-spec-item">' +
-      '          <span class="detail-spec-item__label">Interior Area</span>' +
+      '          <span class="detail-spec-item__label">Carpet / Built-up</span>' +
       '          <span class="detail-spec-item__value">' +
       esc(EstReal.data.formatArea(property.areaSqFt)) +
       '</span>' +
@@ -204,7 +204,7 @@
       '        </div>' +
       '      </div>' +
       '      <div class="detail-block">' +
-      '        <h2 class="detail-block__title">Architectural Overview</h2>' +
+      '        <h2 class="detail-block__title">Property Overview</h2>' +
       '        <div class="detail-prose">' +
       paragraphsHtml +
       '        </div>' +
@@ -216,71 +216,73 @@
       '        </ul>' +
       '      </div>' +
       '      <div class="detail-block">' +
-      '        <h2 class="detail-block__title">Property Specifications</h2>' +
+      '        <h2 class="detail-block__title">Specifications &amp; Outgoings</h2>' +
       '        <div class="specs-table">' +
-      '          <div class="specs-table__row"><span class="specs-table__key">Architect / Studio</span><span class="specs-table__val">' +
+      '          <div class="specs-table__row"><span class="specs-table__key">Architect</span><span class="specs-table__val">' +
       esc(property.architect) +
       '</span></div>' +
       '          <div class="specs-table__row"><span class="specs-table__key">Property Type</span><span class="specs-table__val">' +
       esc(property.type) +
       '</span></div>' +
-      '          <div class="specs-table__row"><span class="specs-table__key">Lot / Outdoor</span><span class="specs-table__val">' +
+      '          <div class="specs-table__row"><span class="specs-table__key">Plot / Outdoor</span><span class="specs-table__val">' +
       esc(property.lotSize) +
       '</span></div>' +
-      '          <div class="specs-table__row"><span class="specs-table__key">Exposure</span><span class="specs-table__val">' +
+      '          <div class="specs-table__row"><span class="specs-table__key">Orientation</span><span class="specs-table__val">' +
       esc(property.exposure) +
       '</span></div>' +
-      '          <div class="specs-table__row"><span class="specs-table__key">Ownership</span><span class="specs-table__val">' +
+      '          <div class="specs-table__row"><span class="specs-table__key">Title &amp; Ownership</span><span class="specs-table__val">' +
       esc(property.ownership) +
       '</span></div>' +
-      '          <div class="specs-table__row"><span class="specs-table__key">Last Restored</span><span class="specs-table__val tabular">' +
+      '          <div class="specs-table__row"><span class="specs-table__key">Updated / Restored</span><span class="specs-table__val tabular">' +
       property.renovated +
       '</span></div>' +
-      '          <div class="specs-table__row"><span class="specs-table__key">Annual Property Tax</span><span class="specs-table__val tabular">' +
+      '          <div class="specs-table__row"><span class="specs-table__key">Annual Municipal Tax</span><span class="specs-table__val tabular">' +
       esc(EstReal.data.formatPrice(property.annualTax)) +
       ' / yr</span></div>' +
-      '          <div class="specs-table__row"><span class="specs-table__key">Monthly HOA / Common</span><span class="specs-table__val tabular">' +
+      '          <div class="specs-table__row"><span class="specs-table__key">Monthly Maintenance</span><span class="specs-table__val tabular">' +
       (property.hoaMonthly > 0 ? esc(EstReal.data.formatPrice(property.hoaMonthly)) + ' / mo' : 'None') +
       '</span></div>' +
       '        </div>' +
       '      </div>' +
       '      <div class="detail-block">' +
-      '        <h2 class="detail-block__title">Estimated Monthly Ownership</h2>' +
+      '        <h2 class="detail-block__title">Home Loan &amp; EMI Estimator</h2>' +
       '        <div class="calculator-card">' +
       '          <div class="calculator-grid">' +
       '            <div class="field">' +
       '              <label class="field__label" for="calc-down">Down Payment (%)</label>' +
       '              <select class="select tabular" id="calc-down">' +
-      '                <option value="20" selected>20% (' +
-      esc(EstReal.data.formatPrice(Math.round(property.price * 0.2))) +
+      '                <option value="20">20% (' +
+      esc(EstReal.data.formatPriceShort(Math.round(property.price * 0.2))) +
       ')</option>' +
-      '                <option value="25">25% (' +
-      esc(EstReal.data.formatPrice(Math.round(property.price * 0.25))) +
+      '                <option value="25" selected>25% (' +
+      esc(EstReal.data.formatPriceShort(Math.round(property.price * 0.25))) +
       ')</option>' +
       '                <option value="30">30% (' +
-      esc(EstReal.data.formatPrice(Math.round(property.price * 0.3))) +
+      esc(EstReal.data.formatPriceShort(Math.round(property.price * 0.3))) +
       ')</option>' +
       '                <option value="40">40% (' +
-      esc(EstReal.data.formatPrice(Math.round(property.price * 0.4))) +
+      esc(EstReal.data.formatPriceShort(Math.round(property.price * 0.4))) +
       ')</option>' +
       '              </select>' +
       '            </div>' +
       '            <div class="field">' +
-      '              <label class="field__label" for="calc-rate">Interest Rate (%)</label>' +
-      '              <input class="input tabular" type="number" id="calc-rate" value="6.15" min="1" max="15" step="0.05">' +
+      '              <label class="field__label" for="calc-rate">Interest Rate (% p.a.)</label>' +
+      '              <input class="input tabular" type="number" id="calc-rate" value="8.50" min="6" max="15" step="0.05">' +
       '            </div>' +
       '            <div class="field">' +
-      '              <label class="field__label" for="calc-term">Loan Term</label>' +
+      '              <label class="field__label" for="calc-term">Loan Tenure</label>' +
       '              <select class="select" id="calc-term">' +
-      '                <option value="30" selected>30-Year Fixed</option>' +
-      '                <option value="15">15-Year Fixed</option>' +
+      '                <option value="15">15 Years</option>' +
+      '                <option value="20" selected>20 Years</option>' +
+      '                <option value="25">25 Years</option>' +
+      '                <option value="30">30 Years</option>' +
       '              </select>' +
       '            </div>' +
       '          </div>' +
       '          <div class="calculator-result">' +
       '            <div>' +
-      '              <span class="eyebrow">Estimated Monthly Total</span>' +
-      '              <div class="calculator-monthly tabular" id="calc-monthly-total">$0</div>' +
+      '              <span class="eyebrow">Estimated Monthly Outgo</span>' +
+      '              <div class="calculator-monthly tabular" id="calc-monthly-total">₹0</div>' +
       '            </div>' +
       '            <div class="calculator-breakdown tabular" id="calc-breakdown"></div>' +
       '          </div>' +
@@ -302,10 +304,10 @@
       '</div>' +
       '          </div>' +
       '        </div>' +
-      '        <h2 class="heading-sm" style="margin-bottom:0.35rem;">Arrange a Private Viewing</h2>' +
-      '        <p class="muted-text" style="font-size:0.85rem; margin-bottom:1.15rem;">Inquire directly with ' +
+      '        <h2 class="heading-sm" style="margin-bottom:0.35rem;">Arrange a Private Visit</h2>' +
+      '        <p class="muted-text" style="font-size:0.85rem; margin-bottom:1.15rem;">Reach out to ' +
       esc(advisor.name.split(' ')[0]) +
-      ' for floorplans, disclosures, or an architectural walkthrough.</p>' +
+      ' for floor plans, title documents, or a site walkthrough.</p>' +
       '        <div class="form-banner form-banner--success" id="viewing-success-banner" role="status"></div>' +
       '        <form class="stack-form" id="viewing-request-form" novalidate>' +
       '          <div class="field">' +
@@ -319,20 +321,20 @@
       '            <label class="field__label" for="req-email">Email Address</label>' +
       '            <input class="input" type="email" id="req-email" required value="' +
       esc(user ? user.email : '') +
-      '" placeholder="you@domain.com">' +
+      '" placeholder="name@example.com">' +
       '            <span class="field__error" data-error-for="req-email"></span>' +
       '          </div>' +
       '          <div class="field">' +
-      '            <label class="field__label" for="req-date">Preferred Viewing Date</label>' +
+      '            <label class="field__label" for="req-date">Preferred Visit Date</label>' +
       '            <input class="input" type="date" id="req-date">' +
       '          </div>' +
       '          <div class="field">' +
       '            <label class="field__label" for="req-message">Notes / Questions</label>' +
-      '            <textarea class="textarea" id="req-message" rows="3" style="min-height:92px;">I would like to schedule a private viewing of ' +
+      '            <textarea class="textarea" id="req-message" rows="3" style="min-height:92px;">I would like to arrange a site visit for ' +
       esc(property.title) +
       '.</textarea>' +
       '          </div>' +
-      '          <button class="btn btn--primary btn--full" type="submit">Request Viewing</button>' +
+      '          <button class="btn btn--primary btn--full" type="submit">Request Site Visit</button>' +
       '          <p style="font-size:0.78rem; color:var(--ink-muted); text-align:center;">Direct desk: ' +
       esc(advisor.phone) +
       '</p>' +
@@ -345,8 +347,8 @@
       '  <div class="container">' +
       '    <div class="section-header">' +
       '      <div class="section-header__copy">' +
-      '        <span class="eyebrow">Further Viewing</span>' +
-      '        <h2 class="heading-md">Similar Architectural Residences</h2>' +
+      '        <span class="eyebrow">More Properties</span>' +
+      '        <h2 class="heading-md">Similar Residences</h2>' +
       '      </div>' +
       '      <a class="link-arrow" href="' +
       EstReal.ui.pageUrl('properties.html') +
@@ -378,6 +380,9 @@
       mainImg.src = EstReal.ui.assetUrl(item.src);
       mainImg.alt = property.title + ' — ' + item.caption;
       mainCaption.textContent = item.caption + ' · Click to expand';
+      document.querySelectorAll('[data-gallery-idx]').forEach(function (thumb) {
+        thumb.classList.toggle('is-active', Number(thumb.getAttribute('data-gallery-idx')) === activeIndex);
+      });
       if (lightbox && lightbox.classList.contains('is-open')) {
         updateLightboxContent();
       }
@@ -468,8 +473,8 @@
 
     function updateCalculator() {
       var downPct = Number(downSel.value) / 100;
-      var annualRate = Math.max(0.1, Number(rateInput.value) || 6.15) / 100;
-      var years = Number(termSel.value) || 30;
+      var annualRate = Math.max(0.5, Number(rateInput.value) || 8.5) / 100;
+      var years = Number(termSel.value) || 20;
       var loan = property.price * (1 - downPct);
       var r = annualRate / 12;
       var n = years * 12;
@@ -480,11 +485,11 @@
 
       monthlyOut.textContent = EstReal.data.formatPrice(total) + ' / mo';
       breakdownOut.textContent =
-        'Principal & Interest ' +
+        'Monthly EMI ' +
         EstReal.data.formatPrice(Math.round(pi)) +
-        ' · Property Tax ' +
+        ' · Municipal Tax ' +
         EstReal.data.formatPrice(Math.round(monthlyTax)) +
-        (monthlyHoa > 0 ? ' · HOA ' + EstReal.data.formatPrice(monthlyHoa) : '');
+        (monthlyHoa > 0 ? ' · Maintenance ' + EstReal.data.formatPrice(monthlyHoa) : '');
     }
 
     if (downSel && rateInput && termSel) {
@@ -548,7 +553,7 @@
           esc(advisor.name) +
           ' will respond within one business day.';
         successBanner.classList.add('is-visible');
-        EstReal.ui.showToast('Private viewing request sent (' + record.ref + ').');
+        EstReal.ui.showToast('Site visit request sent (' + record.ref + ').');
       });
     }
   });

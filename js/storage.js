@@ -17,11 +17,11 @@
   };
 
   var DEMO_USER = {
-    id: 'usr-claire',
-    name: 'Claire Bennett',
-    email: 'claire.bennett@Aanganclient.com',
+    id: 'usr-ananya',
+    name: 'Ananya Mehta',
+    email: 'ananya.mehta@aanganclient.in',
     password: 'AanganDemo2026',
-    city: 'New York',
+    city: 'Mumbai',
     joinedAt: '2026-09-14'
   };
 
@@ -119,7 +119,7 @@
         id: match.id,
         name: match.name,
         email: match.email,
-        city: match.city || 'New York',
+        city: match.city || 'Mumbai',
         joinedAt: match.joinedAt
       };
       writeStore(KEYS.SESSION, session);
@@ -131,7 +131,7 @@
       var name = String(payload.name || '').trim();
       var email = String(payload.email || '').trim().toLowerCase();
       var password = String(payload.password || '');
-      var city = String(payload.city || 'New York').trim();
+      var city = String(payload.city || 'Mumbai').trim();
 
       if (name.length < 2) {
         return { ok: false, error: 'Please enter your full name.' };
@@ -155,7 +155,7 @@
         name: name,
         email: email,
         password: password,
-        city: city || 'New York',
+        city: city || 'Mumbai',
         joinedAt: new Date().toISOString().slice(0, 10)
       };
 

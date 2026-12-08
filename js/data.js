@@ -1,5 +1,5 @@
 /**
- * Aangan & Co. — Curated Architectural Property Dataset & Regional Advisory Metadata
+ * Aangan & Co. — Indian Residential Property Dataset & Regional Advisory Metadata
  */
 (function (global) {
   'use strict';
@@ -7,647 +7,647 @@
   var EstReal = (global.EstReal = global.EstReal || {});
 
   var advisors = {
-    clara: {
-      id: 'clara',
-      name: 'Clara Hendrickson',
-      initials: 'CH',
-      title: 'Senior Partner, Northeast Architectural Portfolio',
-      office: 'New York · Mercer Street Studio',
-      phone: '+1 (212) 555-0148',
-      email: 'clara@Aanganandco.example',
-      bio: 'Former architectural historian specializing in Tribeca cast-iron conversions, West Village Federal townhouses, and Hudson Valley modernist retreats.'
+    meera: {
+      id: 'meera',
+      name: 'Meera Deshmukh',
+      initials: 'MD',
+      title: 'Senior Partner, Mumbai & Konkan Coast',
+      office: 'Mumbai · Kala Ghoda Studio',
+      phone: '+91 22 4890 2140',
+      email: 'meera@aanganrealty.in',
+      bio: 'Advises buyers and families on South Mumbai sea-facing residences, Bandra boutique floors, and coastal weekend villas in Alibaug.'
     },
-    julian: {
-      id: 'julian',
-      name: 'Julian Voss',
-      initials: 'JV',
-      title: 'Principal Advisor, West Coast Modernism',
-      office: 'Los Angeles & San Francisco',
-      phone: '+1 (310) 555-0192',
-      email: 'julian@Aanganandco.example',
-      bio: 'Advises collectors and buyers on mid-century post-and-beam homes, coastal courtyard villas, and hillside residences across California.'
+    rohan: {
+      id: 'rohan',
+      name: 'Rohan Kapur',
+      initials: 'RK',
+      title: 'Principal Advisor, Delhi NCR',
+      office: 'New Delhi · Khan Market Desk',
+      phone: '+91 11 4652 8810',
+      email: 'rohan@aanganrealty.in',
+      bio: 'Specializes in Lutyens-adjacent bungalows, freehold Jor Bagh residences, and plotted family homes across South Delhi.'
     },
-    marcus: {
-      id: 'marcus',
-      name: 'Marcus Lindholm',
-      initials: 'ML',
-      title: 'Director, Pacific Northwest & Hill Country',
-      office: 'Seattle & Austin',
-      phone: '+1 (206) 555-0174',
-      email: 'marcus@Aanganandco.example',
-      bio: 'Focuses on site-responsive timber, limestone, and glass residences designed with regional craft studios in Seattle and Austin.'
+    kavitha: {
+      id: 'kavitha',
+      name: 'Kavitha Nair',
+      initials: 'KN',
+      title: 'Director, South India & Goa',
+      office: 'Bengaluru & North Goa',
+      phone: '+91 80 4123 7790',
+      email: 'kavitha@aanganrealty.in',
+      bio: 'Leads mandates across Sadashivanagar and Indiranagar bungalows, Jubilee Hills villas, and restored heritage homes in North Goa.'
     }
   };
 
   var properties = [
     {
-      id: 'mercer-cast-iron-loft',
-      title: 'The Mercer Cast-Iron Loft',
-      address: '114 Mercer Street, Residence 4B',
-      neighborhood: 'Tribeca',
-      city: 'New York',
-      state: 'NY',
-      price: 4850000,
-      type: 'Loft',
-      collection: 'lofts',
-      status: 'For Sale',
+      id: 'worli-sea-face-penthouse',
+      title: 'Worli Sea Face Sky Penthouse',
+      address: '24 Worli Sea Face, Penthouse A',
+      neighborhood: 'Worli',
+      city: 'Mumbai',
+      state: 'Maharashtra',
+      price: 425000000,
+      type: 'Penthouse',
+      collection: 'residences',
+      status: 'Private Offering',
       featured: true,
-      bedrooms: 3,
-      bathrooms: 3,
-      areaSqFt: 3420,
-      lotSize: 'Full-Floor Residence',
-      yearBuilt: 1894,
-      renovated: 2023,
-      architect: 'Studio Kestrel NY',
-      materials: 'Whitewashed brick, wide-plank European white oak, honed travertine',
-      exposure: 'South & East Corner Light',
-      ownership: 'Condominium',
-      hoaMonthly: 2450,
-      annualTax: 36800,
-      advisorId: 'clara',
-      coverImage: 'assets/images/photo-21.jpg',
+      bedrooms: 4,
+      bathrooms: 4.5,
+      areaSqFt: 4280,
+      lotSize: '1,450 sq ft Private Sky Deck',
+      yearBuilt: 2021,
+      renovated: 2024,
+      architect: 'Studio Samira & Associates',
+      materials: 'Exposed board-formed concrete, Statuario marble, Burma teak decking',
+      exposure: 'West Arabian Sea & Sea Link',
+      ownership: 'Freehold Co-operative Society',
+      hoaMonthly: 115000,
+      annualTax: 340000,
+      advisorId: 'meera',
+      coverImage: 'assets/images/photo-dusk-villa.jpg',
       gallery: [
-        { src: 'assets/images/photo-21.jpg', caption: 'Corner Salon & South Windows' },
-        { src: 'assets/images/photo-22.jpg', caption: 'European Oak & Marble Kitchen' },
-        { src: 'assets/images/photo-14.jpg', caption: 'Primary Suite' },
-        { src: 'assets/images/photo-15.jpg', caption: 'Primary Bath' }
+        { src: 'assets/images/photo-dusk-villa.jpg', caption: 'Private Rooftop Plunge Pool & Sea Link Horizon' },
+        { src: 'assets/images/photo-21.jpg', caption: 'West-Facing Double Living Salon' },
+        { src: 'assets/images/photo-14.jpg', caption: 'Sea-View Primary Suite' },
+        { src: 'assets/images/photo-15.jpg', caption: 'Primary Marble Bath' }
       ],
-      summary: 'A full-floor 1894 cast-iron loft bathed in southern daylight with 12-foot ceilings and bespoke architectural millwork.',
+      summary: 'A full-floor Worli Sea Face sky penthouse with a private heated plunge pool, teak deck, and direct Arabian Sea views.',
       description: [
-        'Occupying the entire fourth floor of an 1894 cast-iron storehouse in lower Manhattan, Residence 4B pairs historic structural rhythm with serene contemporary restraint. Eleven oversized timber-sash windows wrap the south and east elevations, drawing crisp morning light across wide-plank European oak flooring.',
-        'A 2023 architectural restoration by Studio Kestrel introduced acoustic glazing, concealed linear climate control, and an open kitchen anchors by monolithic honed quartzite and custom white-oak joinery. Three quietly proportioned bedrooms sit off a separate gallery wing, offering rare acoustic separation in the heart of Tribeca.'
+        'Occupying the top residential level along Worli Sea Face, Penthouse A opens onto a 1,450 sq ft sheltered rooftop deck with an infinity plunge pool overlooking the Arabian Sea and the Bandra-Worli Sea Link.',
+        'The 4,280 sq ft carpet layout separates formal entertaining zones from four en-suite bedrooms, a study, and independent staff quarters with a service lift. Acoustic triple-glazed windows, VRV climate control, and private elevator access come standard.'
       ],
       features: [
-        'Private keyed elevator landing',
-        '12-foot original ceiling height',
-        'Custom white-oak kitchen & pantry',
-        'Radiant-heated primary bath flooring',
-        'Acoustic triple-glazed corner windows',
-        'Dedicated temperature-controlled wine cellar'
+        '1,450 sq ft private rooftop deck & plunge pool',
+        'Direct biometric lift lobby & service elevator',
+        'Separate staff room with attached bath & utility',
+        'Four covered basement parking bays with EV points',
+        'Acoustic marine-grade double glazing',
+        '24-hour concierge & full DG power backup'
       ]
     },
     {
-      id: 'loma-vista-courtyard',
-      title: 'The Loma Vista Courtyard House',
-      address: '2140 Loma Vista Place',
-      neighborhood: 'Silver Lake',
-      city: 'Los Angeles',
-      state: 'CA',
-      price: 3650000,
-      type: 'House',
-      collection: 'modernist',
+      id: 'sadashivanagar-courtyard-house',
+      title: 'Sadashivanagar Courtyard House',
+      address: '17 Sankey Tank Cross Road',
+      neighborhood: 'Sadashivanagar',
+      city: 'Bengaluru',
+      state: 'Karnataka',
+      price: 148000000,
+      type: 'Bungalow',
+      collection: 'bungalows',
+      status: 'For Sale',
+      featured: true,
+      bedrooms: 4,
+      bathrooms: 4,
+      areaSqFt: 3920,
+      lotSize: '4,800 sq ft Freehold Plot',
+      yearBuilt: 2020,
+      renovated: 2024,
+      architect: 'Atelier Malnad',
+      materials: 'Sadaramangala granite, blackened steel, seasoned teak louvers',
+      exposure: 'East Rain-Tree Avenue',
+      ownership: 'Freehold (A-Khata)',
+      hoaMonthly: 0,
+      annualTax: 68000,
+      advisorId: 'kavitha',
+      coverImage: 'assets/images/photo-01.jpg',
+      gallery: [
+        { src: 'assets/images/photo-01.jpg', caption: 'Garden Elevation & Mature Rain Tree' },
+        { src: 'assets/images/photo-03.jpg', caption: 'Teak-Lined Living & Veranda Dining' },
+        { src: 'assets/images/photo-22.jpg', caption: 'Dry Kitchen & Breakfast Island' },
+        { src: 'assets/images/photo-15.jpg', caption: 'Primary En-Suite Bath' }
+      ],
+      summary: 'A 4,800 sq ft freehold corner bungalow two minutes from Sankey Tank, built around a mature garden and shaded dining deck.',
+      description: [
+        'Set on a quiet residential cross road near Sankey Tank, this independent 4-bedroom home is planned around an existing avenue tree and an open-air living veranda that stays naturally cool year-round.',
+        'Ground-floor living and dining areas slide straight onto a timber deck and lawn, while a wet kitchen, utility yard, and staff room sit neatly tucked along the service wing. Four upstairs bedrooms enjoy cross-ventilation and tall operable louvers.'
+      ],
+      features: [
+        'Clear A-Khata 60 x 80 ft freehold plot',
+        'Covered outdoor dining veranda & manicured lawn',
+        'Dry island kitchen plus separate Indian wet kitchen',
+        '10 kW rooftop solar with battery inverter backup',
+        'Rainwater harvesting sump (18,000 litres)',
+        'Covered parking for three cars & staff quarters'
+      ]
+    },
+    {
+      id: 'jor-bagh-garden-residence',
+      title: 'Jor Bagh Park-Facing Residence',
+      address: 'Block 19, Jor Bagh Road',
+      neighborhood: 'Jor Bagh',
+      city: 'New Delhi',
+      state: 'Delhi',
+      price: 265000000,
+      type: 'Bungalow',
+      collection: 'bungalows',
+      status: 'For Sale',
+      featured: true,
+      bedrooms: 4,
+      bathrooms: 4.5,
+      areaSqFt: 3850,
+      lotSize: '575 sq yd Freehold Plot Share',
+      yearBuilt: 2022,
+      renovated: 2024,
+      architect: 'Sengupta & Rao Design',
+      materials: 'Dholpur stone cladding, Italian travertine, Burma teak joinery',
+      exposure: 'North-East Park & Heritage Green',
+      ownership: 'Freehold',
+      hoaMonthly: 12000,
+      annualTax: 145000,
+      advisorId: 'rohan',
+      coverImage: 'assets/images/photo-03.jpg',
+      gallery: [
+        { src: 'assets/images/photo-03.jpg', caption: 'Ground Floor Living & Garden Veranda' },
+        { src: 'assets/images/photo-11.jpg', caption: 'Formal Dining & Drawing Room' },
+        { src: 'assets/images/photo-22.jpg', caption: 'Modular Teak & Quartzite Kitchen' },
+        { src: 'assets/images/photo-15.jpg', caption: 'Primary Dressing & Bath' }
+      ],
+      summary: 'A newly completed ground-plus-basement freehold residence in Jor Bagh facing mature neighbourhood greens near Lodhi Gardens.',
+      description: [
+        'Positioned across from a landscaped neighbourhood park two minutes from Lodhi Gardens, this 3,850 sq ft freehold residence spans the raised ground level and a sunlit lower-ground lounge opening onto a sunken rear court.',
+        'Wide sliding doors link the formal drawing room to a private front lawn, while high ceilings, Dholpur stone facades, and multi-zone VRV air conditioning with HEPA air purification handle Delhi summers comfortably.'
+      ],
+      features: [
+        '575 sq yd freehold plot share with private front lawn',
+        'Private Kone elevator serving stilt to terrace',
+        'Sunken courtyard family lounge & home office',
+        'Three reserved stilt parking bays',
+        'Integrated indoor air-filtration & VRV HVAC',
+        'Two-minute walk to Lodhi Gardens'
+      ]
+    },
+    {
+      id: 'carmichael-road-residence',
+      title: 'Carmichael Road Full-Floor Residence',
+      address: '88 ML Dahanukar Marg, Level 18',
+      neighborhood: 'Carmichael Road',
+      city: 'Mumbai',
+      state: 'Maharashtra',
+      price: 285000000,
+      type: 'Apartment',
+      collection: 'residences',
+      status: 'For Sale',
+      featured: true,
+      bedrooms: 4,
+      bathrooms: 4,
+      areaSqFt: 3350,
+      lotSize: 'Full-Floor Apartment',
+      yearBuilt: 2019,
+      renovated: 2024,
+      architect: 'Nikhil Vora Architects',
+      materials: 'Honed Kota and Italian marble, white oak, anodized aluminium frames',
+      exposure: 'South & West Sea-Facing Corner',
+      ownership: 'Freehold Co-operative Society',
+      hoaMonthly: 78000,
+      annualTax: 240000,
+      advisorId: 'meera',
+      coverImage: 'assets/images/photo-21.jpg',
+      gallery: [
+        { src: 'assets/images/photo-21.jpg', caption: 'Sunlit Corner Salon Overlooking South Mumbai' },
+        { src: 'assets/images/photo-22.jpg', caption: 'Open-Plan Kitchen & Utility' },
+        { src: 'assets/images/photo-14.jpg', caption: 'Harbour-Facing Primary Bedroom' },
+        { src: 'assets/images/photo-15.jpg', caption: 'Primary Bath' }
+      ],
+      summary: 'One residence per floor on tree-lined Carmichael Road, offering 3,350 sq ft of clear carpet area and unobstructed South Mumbai light.',
+      description: [
+        'Occupying the entire eighteenth floor of a discreet single-residence-per-floor tower on ML Dahanukar Marg, this four-bedroom home enjoys uninterrupted morning and afternoon light across Breach Candy and Malabar Hill.',
+        'Eleven-foot floor-to-ceiling clearances, wide-plank hardwood flooring in the bedrooms, and separate staff access via a dedicated service lift make it practical for multi-generational family living.'
+      ],
+      features: [
+        'Single-apartment-per-floor privacy',
+        '3,350 sq ft RERA-verified carpet area',
+        'Three covered podium car parks',
+        'Separate service entrance & staff quarters',
+        'Fully upgraded acoustic windows',
+        '24/7 gated security & standby generator'
+      ]
+    },
+    {
+      id: 'assagao-palm-villa',
+      title: 'Assagao Palm Courtyard Villa',
+      address: '624 Bairo Alto, Assagao',
+      neighborhood: 'Assagao',
+      city: 'Goa',
+      state: 'Goa',
+      price: 125000000,
+      type: 'Villa',
+      collection: 'villas',
       status: 'New Listing',
       featured: true,
       bedrooms: 4,
-      bathrooms: 3.5,
-      areaSqFt: 3280,
-      lotSize: '9,400 sq ft',
-      yearBuilt: 2021,
+      bathrooms: 4,
+      areaSqFt: 3640,
+      lotSize: '6,800 sq ft Walled Plot',
+      yearBuilt: 2023,
       renovated: 2024,
-      architect: 'Bauer & Tanaka Architects',
-      materials: 'Architectural white stucco, Burmese teak soffits, board-formed concrete',
-      exposure: 'West Canyon Sunset',
-      ownership: 'Fee Simple',
-      hoaMonthly: 0,
-      annualTax: 41200,
-      advisorId: 'julian',
-      coverImage: 'assets/images/photo-17.jpg',
+      architect: 'Studio Laterite Goa',
+      materials: 'Lime-plastered masonry, local laterite, polished Kota stone',
+      exposure: 'South Coconut Grove & Pool',
+      ownership: 'Freehold Villa',
+      hoaMonthly: 24000,
+      annualTax: 36000,
+      advisorId: 'kavitha',
+      coverImage: 'assets/images/photo-06.jpg',
       gallery: [
-        { src: 'assets/images/photo-17.jpg', caption: 'Pool Terrace & Cantilevered Overhang' },
-        { src: 'assets/images/photo-03.jpg', caption: 'Indoor-Outdoor Living Pavilion' },
-        { src: 'assets/images/photo-22.jpg', caption: 'Skylit Oak Kitchen' },
-        { src: 'assets/images/photo-15.jpg', caption: 'Spa Bath & Limestone Shower' }
+        { src: 'assets/images/photo-06.jpg', caption: 'Corner Glass Pavilion & Lap Pool' },
+        { src: 'assets/images/photo-03.jpg', caption: 'Living Pavilion & Dining Lounge' },
+        { src: 'assets/images/photo-22.jpg', caption: 'Chef Kitchen & Pantry' },
+        { src: 'assets/images/photo-15.jpg', caption: 'Garden-Facing Bath' }
       ],
-      summary: 'Cantilevered concrete and warm teak architecture framing a private saltwater lap pool above Silver Lake.',
+      summary: 'A walled 4-bedroom pool villa tucked along a quiet lane in Assagao, pairing clean tropical lines with low-maintenance coastal finishes.',
       description: [
-        'Elevated on a quiet cul-de-sac in Silver Lake, The Loma Vista Courtyard House exemplifies California indoor-outdoor modernism. Motorized pocket glass doors slide completely into the walls, dissolving the threshold between the living pavilion and a shaded travertine pool terrace.',
-        'Warm teak wood soffits soften crisp cantilevered planes, while an upper-level primary suite features a sheltered loggia overlooking the San Gabriel foothills. Drought-tolerant olive trees, wild grasses, and architectural lighting frame the perimeter in total privacy.'
+        'Located on a peaceful residential lane in Assagao minutes from Vagator and Anjuna, this newly completed villa wraps around a turquoise lap pool and sunlit sandstone deck shaded by mature coconut palms.',
+        'Retractable corner glass doors join the indoor living-dining pavilion to the pool courtyard, while an independent ground-floor bedroom suite, full staff quarters, and backup generator support comfortable full-time living or holiday stays.'
       ],
       features: [
-        'Zero-edge saltwater lap pool',
-        'Motorized Vitrocsa pocket glass walls',
-        'Outdoor kitchen & covered dining loggia',
-        'Detached acoustic studio / guest pavilion',
-        'Solar array with dual battery storage',
-        'Two-car enclosed architectural carport'
+        '6,800 sq ft walled plot with clear freehold title',
+        '35-foot tiled lap pool & poolside shower',
+        'Ground-floor senior-friendly bedroom suite',
+        'Managed estate security & borewell + PWD water',
+        'DG generator & high-speed fibre connectivity',
+        'Dedicated covered parking for two SUVs'
       ]
     },
     {
-      id: 'barrow-street-townhouse',
-      title: '97 Barrow Street Townhouse',
-      address: '97 Barrow Street',
-      neighborhood: 'West Village',
-      city: 'New York',
-      state: 'NY',
-      price: 7950000,
-      type: 'Townhouse',
-      collection: 'townhouses',
-      status: 'For Sale',
-      featured: true,
-      bedrooms: 5,
-      bathrooms: 4.5,
-      areaSqFt: 4480,
-      lotSize: '21 x 95 ft Lot',
-      yearBuilt: 1899,
-      renovated: 2022,
-      architect: 'Hollis & Avery Preservation',
-      materials: 'Hand-molded red brick, brownstone lintels, quarter-sawn oak',
-      exposure: 'North & South Garden Aspect',
-      ownership: 'Single-Family Fee Simple',
-      hoaMonthly: 0,
-      annualTax: 52400,
-      advisorId: 'clara',
-      coverImage: 'assets/images/townhouse-1.jpg',
-      gallery: [
-        { src: 'assets/images/townhouse-1.jpg', caption: 'Restored 1899 Brick Stoop Facade' },
-        { src: 'assets/images/photo-11.jpg', caption: 'Parlor Level Living & Dining' },
-        { src: 'assets/images/photo-12.jpg', caption: 'Garden-Level Walnut Kitchen' },
-        { src: 'assets/images/photo-15.jpg', caption: 'Third-Floor Primary Bath' }
-      ],
-      summary: 'A landmarked 21-foot-wide West Village brick townhouse with a manicured south garden and floating oak stair.',
-      description: [
-        'Set on one of the West Village’s most peaceful tree-lined blocks, 97 Barrow Street retains its 1899 Flemish-bond brick facade and original brownstone stoop while unfolding internally into a luminous four-story family residence.',
-        'The parlor floor delivers generous proportions across living and dining spaces anchored by a linear fireplace and custom architectural stair. Below, the garden-level kitchen opens directly onto a walled bluestone courtyard planted with Japanese maples and perennial boxwood.'
-      ],
-      features: [
-        '21-foot-wide single-family townhouse',
-        'Landscaped private south-facing garden',
-        'Five wood-burning and gas fireplaces',
-        'Top-floor skylit library & roof terrace',
-        'Multi-zone geothermal HVAC system',
-        'Finished cellar wine room & gym'
-      ]
-    },
-    {
-      id: 'pacific-heights-penthouse',
-      title: 'The Pacific Heights Sky Penthouse',
-      address: '2480 Broadway, Penthouse A',
-      neighborhood: 'Pacific Heights',
-      city: 'San Francisco',
-      state: 'CA',
-      price: 6400000,
-      type: 'Penthouse',
-      collection: 'penthouses',
-      status: 'Private Offering',
-      featured: true,
-      bedrooms: 3,
-      bathrooms: 3.5,
-      areaSqFt: 3150,
-      lotSize: '1,400 sq ft Private Terrace',
-      yearBuilt: 2020,
-      renovated: 2024,
-      architect: 'atelier north',
-      materials: 'Board-formed concrete, honed basalt, quarter-sawn white oak',
-      exposure: '360-Degree Bay & Golden Gate',
-      ownership: 'Condominium',
-      hoaMonthly: 3100,
-      annualTax: 71800,
-      advisorId: 'julian',
-      coverImage: 'assets/images/photo-dusk-villa.jpg',
-      gallery: [
-        { src: 'assets/images/photo-dusk-villa.jpg', caption: 'Rooftop Infinity Terrace at Dusk' },
-        { src: 'assets/images/photo-21.jpg', caption: 'West-Facing Horizon Salon' },
-        { src: 'assets/images/photo-14.jpg', caption: 'Skyline Primary Bedroom' },
-        { src: 'assets/images/photo-15.jpg', caption: 'Stone & Glass Bath' }
-      ],
-      summary: 'A full-floor sky residence crowned by a private rooftop terrace and plunge pool overlooking San Francisco.',
-      description: [
-        'Perched high along Broadway in Pacific Heights, Penthouse A commands uninterrupted panoramas spanning the San Francisco Bay, the Marin Headlands, and the downtown skyline. Its private rooftop loggia is framed in monolithic architectural concrete for shelter from coastal breezes.',
-        'Inside, galleries of museum-lit plaster walls showcase art collections alongside quiet oak millwork and a sculptural chef’s kitchen. Direct private elevator access opens into a luminous foyer leading straight toward the horizon.'
-      ],
-      features: [
-        'Private 1,400 sq ft rooftop terrace & plunge pool',
-        'Direct elevator entry & two-car private garage',
-        'Lutron architectural lighting & motorized shades',
-        'Custom soundproofed study / library',
-        '24-hour attended concierge building',
-        'Dedicated temperature-controlled storage vault'
-      ]
-    },
-    {
-      id: 'madison-point-cedar',
-      title: 'The Madison Point Cedar House',
-      address: '412 Lake Washington Boulevard E',
-      neighborhood: 'Madison Park',
-      city: 'Seattle',
-      state: 'WA',
-      price: 2980000,
-      type: 'House',
-      collection: 'modernist',
-      status: 'For Sale',
-      featured: true,
-      bedrooms: 4,
-      bathrooms: 3,
-      areaSqFt: 3120,
-      lotSize: '7,800 sq ft',
-      yearBuilt: 2019,
-      renovated: 2023,
-      architect: 'Cascadia Form Studio',
-      materials: 'Western red cedar slats, blackened zinc, basalt pavers',
-      exposure: 'East Lake & Cascade Views',
-      ownership: 'Fee Simple',
-      hoaMonthly: 0,
-      annualTax: 24900,
-      advisorId: 'marcus',
-      coverImage: 'assets/images/photo-04.jpg',
-      gallery: [
-        { src: 'assets/images/photo-04.jpg', caption: 'Cedar Screen Entry Court at Twilight' },
-        { src: 'assets/images/photo-03.jpg', caption: 'Great Room & Cedar Terrace' },
-        { src: 'assets/images/photo-22.jpg', caption: 'Minimalist White-Oak Kitchen' },
-        { src: 'assets/images/photo-14.jpg', caption: 'Upper-Level Primary Suite' }
-      ],
-      summary: 'Vertical western red cedar screens and blackened steel create an atmospheric Pacific Northwest sanctuary.',
-      description: [
-        'Tucked behind native ferns and basalt pavers just steps from Madison Park’s shoreline, this custom residence balances warmth and architectural precision. A double-height glazed entry veiled by vertical western red cedar louvers diffuses soft Puget Sound light throughout the day.',
-        'The main level opens onto sheltered timber decks and a quiet moss garden, while the top-floor living quarters capture seasonal views toward Lake Washington and Mount Rainier.'
-      ],
-      features: [
-        'Double-height cedar-screened stair atrium',
-        'Hydronic radiant heated basalt & oak floors',
-        'Custom blackened-steel wood fireplace',
-        'Covered outdoor cedar dining terrace',
-        'EV-ready two-car enclosed garage',
-        'Walking distance to Lake Washington beaches'
-      ]
-    },
-    {
-      id: 'westlake-limestone-pavilion',
-      title: 'The Westlake Limestone Pavilion',
-      address: '908 Redbud Trail',
-      neighborhood: 'Westlake Hills',
-      city: 'Austin',
-      state: 'TX',
-      price: 3420000,
-      type: 'House',
-      collection: 'modernist',
+      id: 'mandwa-teak-pool-villa',
+      title: 'Mandwa Teak & Pool Villa',
+      address: 'Plot 18, Sasawane Coastal Road',
+      neighborhood: 'Mandwa',
+      city: 'Alibaug',
+      state: 'Maharashtra',
+      price: 162000000,
+      type: 'Villa',
+      collection: 'villas',
       status: 'Open House',
       featured: true,
       bedrooms: 4,
       bathrooms: 4,
-      areaSqFt: 4150,
-      lotSize: '0.68 Acres',
+      areaSqFt: 4100,
+      lotSize: '0.55 Acre Landscaped Compound',
       yearBuilt: 2022,
       renovated: 2024,
-      architect: 'Solano & Mercer Studio',
-      materials: 'Texas Lueders limestone, white oak, anodized bronze',
-      exposure: 'South Greenbelt Canopy',
-      ownership: 'Fee Simple',
-      hoaMonthly: 0,
-      annualTax: 48600,
-      advisorId: 'marcus',
-      coverImage: 'assets/images/photo-09.jpg',
+      architect: 'Patel & Contractor Architects',
+      materials: 'Weather-resistant white plaster, seasoned Burma teak soffits, basalt pavers',
+      exposure: 'West Coastal Breeze',
+      ownership: 'Freehold NA Plot',
+      hoaMonthly: 28000,
+      annualTax: 44000,
+      advisorId: 'meera',
+      coverImage: 'assets/images/photo-17.jpg',
       gallery: [
-        { src: 'assets/images/photo-09.jpg', caption: 'Limestone Elevation & Pool Deck' },
-        { src: 'assets/images/photo-11.jpg', caption: 'Main Living & Dining Gallery' },
-        { src: 'assets/images/photo-12.jpg', caption: 'Marble & Walnut Kitchen' },
-        { src: 'assets/images/photo-15.jpg', caption: 'Primary Wet Room Bath' }
+        { src: 'assets/images/photo-17.jpg', caption: 'Teak Soffit Overhang & Infinity Pool' },
+        { src: 'assets/images/photo-03.jpg', caption: 'Main Pavilion Living Space' },
+        { src: 'assets/images/photo-22.jpg', caption: 'Modular Island Kitchen' },
+        { src: 'assets/images/photo-15.jpg', caption: 'Upper-Level Suite Bath' }
       ],
-      summary: 'Quarried Texas limestone volumes and deep cantilevered overhangs nestled among heritage live oaks.',
+      summary: 'Ten minutes from Mandwa Jetty, a 4,100 sq ft weekend pool villa built on a half-acre NA plot with deep shaded verandas.',
       description: [
-        'Designed for the Texas Hill Country climate, The Westlake Limestone Pavilion uses deep cantilevered overhangs and thick locally quarried stone walls to shield glass-lined interiors from summer glare.',
-        'Stepped terraces follow the natural limestone grade down to a heated pool and limestone sun shelf bordered by native switchgrass and mature live oaks, only twelve minutes from downtown Austin.'
+        'Positioned just a ten-minute drive from the Mandwa Ro-Ro ferry terminal and speedboats from Gateway of India, this contemporary residence is tailored for effortless weekend escapes from Mumbai.',
+        'Deep teak-lined cantilevers shield the wide glass openings from monsoon rains and afternoon sun, opening onto a step-entry swimming pool, outdoor grill terrace, and landscaped tropical garden.'
       ],
       features: [
-        '0.68-acre wooded Westlake Hills parcel',
-        'Heated limestone-edged swimming pool',
-        'Separate ground-level guest suite with terrace',
-        'Whole-home rainwater harvesting & filtration',
-        'Scullery pantry & dual Sub-Zero wine columns',
-        'Three-bay architectural garage & workshop'
+        'Sanctioned NA freehold half-acre plot',
+        'Ten minutes from Mandwa Ro-Ro & Jetty',
+        'Outdoor barbecue counter & shaded veranda',
+        'Four bedrooms with wide coastal balconies',
+        'Caretaker cottage & two-car shaded carport',
+        'Solar water heating & rainwater recharge pit'
       ]
     },
     {
-      id: 'abbot-kinney-villa',
-      title: 'The Abbot Courtyard Villa',
-      address: '624 Palms Boulevard',
-      neighborhood: 'Venice',
-      city: 'Los Angeles',
-      state: 'CA',
-      price: 4250000,
-      type: 'Villa',
-      collection: 'penthouses',
-      status: 'For Sale',
-      featured: false,
-      bedrooms: 4,
-      bathrooms: 4,
-      areaSqFt: 3640,
-      lotSize: '6,500 sq ft',
-      yearBuilt: 2023,
-      renovated: 2023,
-      architect: 'Studio Morales LA',
-      materials: 'Troweled lime plaster, concrete tile, dark bronze steel',
-      exposure: 'South Coastal Light',
-      ownership: 'Fee Simple',
-      hoaMonthly: 0,
-      annualTax: 47800,
-      advisorId: 'julian',
-      coverImage: 'assets/images/photo-06.jpg',
-      gallery: [
-        { src: 'assets/images/photo-06.jpg', caption: 'Corner Glass Pavilion & Pool' },
-        { src: 'assets/images/photo-03.jpg', caption: 'Open Pavilion Dining & Lounge' },
-        { src: 'assets/images/photo-22.jpg', caption: 'Custom White Oak Kitchen' },
-        { src: 'assets/images/photo-15.jpg', caption: 'Minimalist Spa Bathroom' }
-      ],
-      summary: 'A sunlit walled villa in Venice Beach blending crisp coastal minimalism with lush private courtyard living.',
-      description: [
-        'Minutes from the shoreline yet utterly secluded behind architectural privacy hedges, The Abbot Courtyard Villa centers around a serene plunge pool and oversized limestone deck.',
-        'Corner sliding glass doors open seamlessly from the kitchen and dining space onto the terrace, while an upper rooftop deck captures cool ocean breezes at sunset.'
-      ],
-      features: [
-        'Walled coastal compound with plunge pool',
-        'Rooftop observation deck with ocean breeze',
-        'Custom lime-plaster interior finishes',
-        'Outdoor shower & cedar sauna',
-        'Integrated Sonos architectural audio',
-        'Private alley-access two-car garage'
-      ]
-    },
-    {
-      id: 'garrison-meadow-residence',
-      title: 'The Garrison Meadow House',
-      address: '84 Snake Hill Road',
-      neighborhood: 'Garrison',
-      city: 'Hudson Valley',
-      state: 'NY',
-      price: 1680000,
-      type: 'House',
-      collection: 'modernist',
-      status: 'For Sale',
-      featured: false,
-      bedrooms: 3,
-      bathrooms: 2.5,
-      areaSqFt: 2840,
-      lotSize: '4.2 Acres',
-      yearBuilt: 1986,
-      renovated: 2024,
-      architect: 'Nordic Hudson Restoration',
-      materials: 'Douglas fir beams, hand-laid brick hearth, reclaimed oak',
-      exposure: '360-Degree Meadow & Woodland',
-      ownership: 'Fee Simple',
-      hoaMonthly: 0,
-      annualTax: 18400,
-      advisorId: 'clara',
-      coverImage: 'assets/images/photo-20.jpg',
-      gallery: [
-        { src: 'assets/images/photo-20.jpg', caption: 'Vaulted Timber Living Room & Hearth' },
-        { src: 'assets/images/photo-12.jpg', caption: 'Updated Walnut & Marble Kitchen' },
-        { src: 'assets/images/photo-14.jpg', caption: 'Primary Suite' },
-        { src: 'assets/images/photo-15.jpg', caption: 'Updated Stone Bath' }
-      ],
-      summary: 'A vaulted Douglas-fir timber residence set across 4.2 meadow acres sixty minutes north of Manhattan.',
-      description: [
-        'Set back along a winding gravel drive in Garrison, this thoughtfully restored timber-and-brick house preserves the generosity of late-20th-century craftsmanship while introducing crisp modern bathrooms and a custom chef’s kitchen.',
-        'Pitched cedar-lined ceilings and a soaring arched brick fireplace anchor the main living room, framed by a wall of multi-pane windows opening onto wildflower meadows and old-stone walls.'
-      ],
-      features: [
-        '4.2 private meadow and woodland acres',
-        'Vaulted Douglas-fir ceiling with steel tie-beams',
-        'Wood-burning brick Rumford hearth',
-        'Ten minutes to Garrison Metro-North station',
-        'Detached cedar writer’s studio',
-        'Newly installed high-efficiency heat pumps'
-      ]
-    },
-    {
-      id: 'crosby-brick-loft',
-      title: 'The Crosby Brick & Steel Loft',
-      address: '42 Crosby Street, Unit 5A',
-      neighborhood: 'SoHo',
-      city: 'New York',
-      state: 'NY',
-      price: 3190000,
-      type: 'Loft',
-      collection: 'lofts',
+      id: 'indiranagar-louver-house',
+      title: 'Indiranagar Timber-Louver Residence',
+      address: '412 12th Main Road, HAL 2nd Stage',
+      neighborhood: 'Indiranagar',
+      city: 'Bengaluru',
+      state: 'Karnataka',
+      price: 96000000,
+      type: 'Bungalow',
+      collection: 'bungalows',
       status: 'New Listing',
       featured: false,
-      bedrooms: 2,
-      bathrooms: 2.5,
-      areaSqFt: 2460,
-      lotSize: 'Private Loggia',
-      yearBuilt: 2018,
-      renovated: 2023,
-      architect: 'Cairn Design Collaborative',
-      materials: 'Charred cedar, wire-cut grey brick, blackened steel',
-      exposure: 'Quiet Cobblestone East Aspect',
-      ownership: 'Condominium',
-      hoaMonthly: 2120,
-      annualTax: 29500,
-      advisorId: 'clara',
-      coverImage: 'assets/images/photo-05.jpg',
+      bedrooms: 4,
+      bathrooms: 3.5,
+      areaSqFt: 3150,
+      lotSize: '3,600 sq ft Plot',
+      yearBuilt: 2022,
+      renovated: 2024,
+      architect: 'Matra & Co. Bengaluru',
+      materials: 'Vertical Burma teak screen, Sadaramangala basalt pavers, blackened zinc',
+      exposure: 'North-East Corner Light',
+      ownership: 'Freehold (A-Khata)',
+      hoaMonthly: 0,
+      annualTax: 52000,
+      advisorId: 'kavitha',
+      coverImage: 'assets/images/photo-04.jpg',
       gallery: [
-        { src: 'assets/images/photo-05.jpg', caption: 'Charred Timber & Brick Facade' },
-        { src: 'assets/images/photo-21.jpg', caption: 'Sunlight Living Gallery' },
-        { src: 'assets/images/photo-22.jpg', caption: 'Minimalist Island Kitchen' },
-        { src: 'assets/images/photo-15.jpg', caption: 'Primary Bath' }
+        { src: 'assets/images/photo-04.jpg', caption: 'Evening Arrival & Timber Stair Screen' },
+        { src: 'assets/images/photo-03.jpg', caption: 'Open-Plan Ground Floor Living' },
+        { src: 'assets/images/photo-22.jpg', caption: 'Minimalist White-Oak Kitchen' },
+        { src: 'assets/images/photo-14.jpg', caption: 'Top-Floor Primary Bedroom' }
       ],
-      summary: 'Boutique modern loft living behind a charred-cedar and grey-brick facade on quiet Crosby Street.',
+      summary: 'A 3,150 sq ft urban bungalow off 12th Main Indiranagar combining a private timber-screened atrium with quiet setback gardens.',
       description: [
-        'Positioned along SoHo’s beloved cobblestone corridor, Unit 5A occupies a half-floor residence inside a boutique contemporary masonry building. Floor-to-ceiling cantilevered balconies introduce fresh air and soft eastern sky views.',
-        'The interior palette balances warm white oak floors, recessed museum lighting, and a generous gallery hall tailored for art collectors seeking quiet elegance steps from galleries and neighborhood cafes.'
+        'Tucked on a calm tree-lined lane off 12th Main Road, this contemporary 4-bedroom home uses a double-height teak louver facade to filter bright morning light while maintaining complete street-side privacy.',
+        'The ground level includes a generous living room, open kitchen, and guest bedroom, while the upper floors house three family bedrooms and a private top-floor terrace studio.'
       ],
       features: [
-        'Two cantilevered glass balconies',
-        'Boutique 10-residence elevator building',
-        'Custom blackened-steel architectural doors',
-        'Part-time attended lobby & virtual doorman',
-        'Dedicated private storage room',
-        'Vented commercial-grade kitchen exhaust'
+        'Double-height teak louver stairwell atrium',
+        '40 x 90 ft A-Khata residential plot',
+        'Walking distance to Indiranagar cafes & Metro',
+        'EV-ready two-car covered driveway',
+        'Split inverter AC & solar rooftop water heater',
+        'Separate utility terrace & staff washroom'
       ]
     },
     {
-      id: 'presidio-horizon-villa',
-      title: 'The Presidio Horizon Villa',
-      address: '3108 Jackson Street',
-      neighborhood: 'Presidio Heights',
-      city: 'San Francisco',
-      state: 'CA',
-      price: 5750000,
+      id: 'jubilee-hills-limestone-villa',
+      title: 'Jubilee Hills Limestone Villa',
+      address: 'Plot 908, Road No. 45',
+      neighborhood: 'Jubilee Hills',
+      city: 'Hyderabad',
+      state: 'Telangana',
+      price: 175000000,
       type: 'Villa',
-      collection: 'penthouses',
+      collection: 'villas',
       status: 'For Sale',
       featured: false,
       bedrooms: 4,
       bathrooms: 4.5,
-      areaSqFt: 4290,
-      lotSize: '5,800 sq ft',
-      yearBuilt: 2021,
+      areaSqFt: 4650,
+      lotSize: '720 sq yd Freehold Plot',
+      yearBuilt: 2022,
       renovated: 2024,
-      architect: 'Vance & Okafor Architects',
-      materials: 'Architectural limestone cladding, clear glass balustrades, white oak',
-      exposure: 'North Bay & Presidio Forest',
-      ownership: 'Fee Simple',
+      architect: 'Deccan Form Studio',
+      materials: 'Tandur limestone, brushed teak accents, clear toughened glass',
+      exposure: 'East & North Elevated Ridge',
+      ownership: 'Freehold',
       hoaMonthly: 0,
-      annualTax: 64200,
-      advisorId: 'julian',
-      coverImage: 'assets/images/photo-02.jpg',
+      annualTax: 92000,
+      advisorId: 'kavitha',
+      coverImage: 'assets/images/photo-09.jpg',
       gallery: [
-        { src: 'assets/images/photo-02.jpg', caption: 'Limestone Terrace & Pool Court' },
-        { src: 'assets/images/photo-11.jpg', caption: 'Main Living & Dining Salon' },
-        { src: 'assets/images/photo-22.jpg', caption: 'Chef Kitchen & Pantry' },
-        { src: 'assets/images/photo-14.jpg', caption: 'Top-Floor Primary Suite' }
+        { src: 'assets/images/photo-09.jpg', caption: 'Cantilevered Upper Wing & Pool Terrace' },
+        { src: 'assets/images/photo-11.jpg', caption: 'Double-Aspect Living & Dining Hall' },
+        { src: 'assets/images/photo-12.jpg', caption: 'Walnut & Quartz Kitchen' },
+        { src: 'assets/images/photo-15.jpg', caption: 'Primary En-Suite Bathroom' }
       ],
-      summary: 'A sculpted limestone urban villa bordering Presidio Park with layered glass terraces and heated courtyard pool.',
+      summary: 'An elevated 720 sq yd Jubilee Hills villa clad in local Tandur stone with cantilevered upper balconies and a shaded pool lawn.',
       description: [
-        'Offering the rare combination of single-family scale, private outdoor swimming, and direct proximity to Presidio trails, 3108 Jackson Street is conceived as a calm architectural retreat inside San Francisco.',
-        'Three stacked living tiers feature wraparound glass balustrades, an internal elevator serving every floor, and a sunlit formal living salon anchored by a minimalist fireplace.'
+        'Built along the elevated ridge of Road No. 45 in Jubilee Hills, this 4,650 sq ft residence uses deep overhanging slabs and locally quarried Tandur limestone to keep interiors cool during Hyderabad summers.',
+        'Large living and dining halls open onto a private lap pool and manicured lawn, with an internal four-person lift serving the basement home theatre, ground floor living, and upper bedrooms.'
       ],
       features: [
-        'Residential elevator serving all four levels',
-        'Heated courtyard lap pool & outdoor fireplace',
-        'Upper roof deck facing the Golden Gate',
-        'Two-car internal garage with direct entry',
-        'Separate au-pair / guest suite',
-        'Radiant heating across all limestone & oak floors'
+        '720 sq yd prime Jubilee Hills plot',
+        'Private four-passenger residential lift',
+        'Heated lap pool & shaded poolside deck',
+        'Basement entertainment lounge & wet bar',
+        'Separate servant quarters with independent access',
+        'Covered parking for four vehicles'
       ]
     },
     {
-      id: 'bainbridge-veranda-house',
-      title: 'The Bainbridge Veranda House',
-      address: '1492 Wing Point Way',
-      neighborhood: 'Bainbridge Island',
-      city: 'Seattle',
-      state: 'WA',
-      price: 1890000,
-      type: 'House',
-      collection: 'townhouses',
-      status: 'For Sale',
+      id: 'pali-hill-boutique-residence',
+      title: 'Pali Hill Boutique Floor',
+      address: '14 Nargis Dutt Road, Residence 5A',
+      neighborhood: 'Bandra West',
+      city: 'Mumbai',
+      state: 'Maharashtra',
+      price: 195000000,
+      type: 'Apartment',
+      collection: 'residences',
+      status: 'New Listing',
       featured: false,
       bedrooms: 3,
-      bathrooms: 2.5,
-      areaSqFt: 2680,
-      lotSize: '0.45 Acres',
-      yearBuilt: 1928,
+      bathrooms: 3,
+      areaSqFt: 2450,
+      lotSize: 'Two Private Balconies',
+      yearBuilt: 2020,
       renovated: 2023,
-      architect: 'Puget Studio Craft',
-      materials: 'Painted cedar lap siding, oiled teak wing, honed soapstone',
-      exposure: 'South Orchard & Sound Breeze',
-      ownership: 'Fee Simple',
-      hoaMonthly: 0,
-      annualTax: 15800,
-      advisorId: 'marcus',
-      coverImage: 'assets/images/photo-08.jpg',
+      architect: 'Studio Kora Mumbai',
+      materials: 'Exposed wire-cut grey brick, charred timber cladding, Italian oak flooring',
+      exposure: 'East Tree Canopy & Sea Breeze',
+      ownership: 'Freehold Co-operative Society',
+      hoaMonthly: 48000,
+      annualTax: 165000,
+      advisorId: 'meera',
+      coverImage: 'assets/images/photo-05.jpg',
       gallery: [
-        { src: 'assets/images/photo-08.jpg', caption: 'Restored Veranda & Modern Cedar Wing' },
-        { src: 'assets/images/photo-03.jpg', caption: 'New Garden Pavilion Extension' },
-        { src: 'assets/images/photo-12.jpg', caption: 'Marble & Walnut Kitchen' },
-        { src: 'assets/images/photo-15.jpg', caption: 'Updated Primary Bath' }
+        { src: 'assets/images/photo-05.jpg', caption: 'Brick & Timber Boutique Facade' },
+        { src: 'assets/images/photo-21.jpg', caption: 'Sunlit Living & Dining Area' },
+        { src: 'assets/images/photo-22.jpg', caption: 'Custom Island Kitchen' },
+        { src: 'assets/images/photo-15.jpg', caption: 'Primary Bath' }
       ],
-      summary: 'Classic 1928 coastal clapboard veranda paired with a contemporary cedar-and-glass garden studio.',
+      summary: 'A half-floor 3-bedroom residence inside a low-rise 10-family Pali Hill building with deep cantilevered balconies.',
       description: [
-        'Set on a sun-drenched half acre on Bainbridge Island, The Bainbridge Veranda House marries a classic double-porch white clapboard residence with a bespoke cedar-clad modern garden wing completed in 2023.',
-        'Deep wraparound verandas invite unhurried coastal afternoons, while folding steel-framed doors in the new wing open straight onto a heated lap pool and raised kitchen gardens just 35 minutes by ferry from downtown Seattle.'
+        'Set on a quiet green stretch off Nargis Dutt Road in Pali Hill, Residence 5A sits inside an intimate low-density building with only ten apartments.',
+        'Cross-ventilated bedrooms, two sit-out glass balconies overlooking rain trees, and a modular European kitchen make it ideal for buyers seeking Bandra West walkability without high-rise density.'
       ],
       features: [
-        'Contemporary cedar & glass studio wing',
-        'Two-story covered coastal verandas',
-        'Heated lap pool & limestone surround',
-        'Five minutes from Bainbridge Ferry terminal',
-        'Restored original fir flooring upstairs',
-        'Detached garden potting shed & studio'
+        'Boutique 10-residence society building',
+        'Two wide sit-out glass balconies',
+        '2,450 sq ft RERA carpet area',
+        'Two covered puzzle-free stilt car parks',
+        'Separate utility balcony & staff toilet',
+        'Walkable to Carter Road & Pali Naka'
       ]
     },
     {
-      id: 'millbrook-stone-manor',
-      title: 'The Millbrook Stone Manor',
-      address: '380 Shunpike Road',
-      neighborhood: 'Millbrook',
-      city: 'Hudson Valley',
-      state: 'NY',
-      price: 4950000,
-      type: 'Villa',
-      collection: 'townhouses',
+      id: 'vasant-vihar-villa',
+      title: 'Vasant Vihar Independent Bungalow',
+      address: 'B-42 Paschimi Marg, Vasant Vihar',
+      neighborhood: 'Vasant Vihar',
+      city: 'New Delhi',
+      state: 'Delhi',
+      price: 380000000,
+      type: 'Bungalow',
+      collection: 'bungalows',
       status: 'Private Offering',
       featured: false,
       bedrooms: 5,
       bathrooms: 5,
-      areaSqFt: 5820,
-      lotSize: '14.5 Acres',
-      yearBuilt: 2016,
+      areaSqFt: 5200,
+      lotSize: '600 sq yd Freehold Plot',
+      yearBuilt: 2021,
       renovated: 2024,
-      architect: 'Linden & Cross Country Studio',
-      materials: 'Split-face fieldstone, slate roof, aged white oak',
-      exposure: 'Rolling Dutchess County Pasture',
-      ownership: 'Fee Simple Estate',
+      architect: 'Anand Verma Studio',
+      materials: 'Agra sandstone, Italian Statuario marble, teakwood doors',
+      exposure: 'South-East Avenue Frontage',
+      ownership: 'Freehold Independent Bungalow',
       hoaMonthly: 0,
-      annualTax: 39400,
-      advisorId: 'clara',
-      coverImage: 'assets/images/photo-16.jpg',
+      annualTax: 210000,
+      advisorId: 'rohan',
+      coverImage: 'assets/images/photo-11.jpg',
       gallery: [
-        { src: 'assets/images/photo-16.jpg', caption: 'Dusk Arrival Across Landscaped Lawn' },
-        { src: 'assets/images/photo-20.jpg', caption: 'Great Room & Hearth' },
-        { src: 'assets/images/photo-12.jpg', caption: 'Country Chef Kitchen' },
-        { src: 'assets/images/photo-14.jpg', caption: 'Primary Bedroom Suite' }
+        { src: 'assets/images/photo-11.jpg', caption: 'Formal Drawing & Dining Suite' },
+        { src: 'assets/images/photo-12.jpg', caption: 'Family Kitchen & Pantry' },
+        { src: 'assets/images/photo-14.jpg', caption: 'Upper Primary Suite' },
+        { src: 'assets/images/photo-15.jpg', caption: 'Marble Bathroom' }
       ],
-      summary: 'A serene 14.5-acre fieldstone country estate framed by sweeping meadow lawns and mature maples.',
+      summary: 'An independent 600 sq yd freehold family bungalow in Vasant Vihar featuring five en-suite bedrooms, internal lift, and private driveway.',
       description: [
-        'Approached via a winding tree-lined drive in Dutchess County’s equestrian heartland, The Millbrook Stone Manor pairs timeless fieldstone masonry with bright, modernized interior proportions.',
-        'Designed for effortless multi-generational weekends, the estate includes five en-suite bedrooms, a library overlooking private pastures, a stone-terrace dining loggia, and room for an additional guest cottage or equestrian paddock.'
+        'Constructed as a single-family residence on a coveted 600 sq yd plot along Paschimi Marg, this 5,200 sq ft bungalow offers rare autonomy in South Delhi without shared walls or upper-floor neighbours.',
+        'Includes formal and family living rooms across two main levels, a finished basement lounge, terrace garden, dedicated staff annex, and gated parking for five vehicles.'
       ],
       features: [
-        '14.5 private acres in Millbrook hunt country',
-        'Hand-laid local fieldstone & slate roofing',
-        'Formal library, conservatory & chef’s pantry',
-        'Heated three-car carriage garage',
-        'Whole-estate standby generator',
-        '90 minutes north of Manhattan via Taconic Pkwy'
+        'Complete 600 sq yd independent freehold plot',
+        'Internal passenger lift across all levels',
+        'Private landscaped terrace & front setback garden',
+        'Dedicated staff annex for three helpers',
+        'Five-car gated driveway & porch',
+        '15 minutes from IGI Airport & Chanakyapuri'
+      ]
+    },
+    {
+      id: 'siolim-veranda-bungalow',
+      title: 'Siolim Heritage Veranda Bungalow',
+      address: '149 Sodiem Orchard Lane, Siolim',
+      neighborhood: 'Siolim',
+      city: 'Goa',
+      state: 'Goa',
+      price: 89000000,
+      type: 'Villa',
+      collection: 'villas',
+      status: 'For Sale',
+      featured: false,
+      bedrooms: 3,
+      bathrooms: 3.5,
+      areaSqFt: 2880,
+      lotSize: '7,500 sq ft Orchard Plot',
+      yearBuilt: 1938,
+      renovated: 2023,
+      architect: 'Konkan Heritage Craft',
+      materials: 'Lime-washed timber clapboard, oiled Burma teak extension, Mangalore clay roof',
+      exposure: 'West Chapora River Breeze',
+      ownership: 'Freehold',
+      hoaMonthly: 18000,
+      annualTax: 28000,
+      advisorId: 'kavitha',
+      coverImage: 'assets/images/photo-08.jpg',
+      gallery: [
+        { src: 'assets/images/photo-08.jpg', caption: 'Restored Double Veranda & Modern Teak Wing' },
+        { src: 'assets/images/photo-03.jpg', caption: 'New Garden Pavilion Living Room' },
+        { src: 'assets/images/photo-12.jpg', caption: 'Country Kitchen & Island' },
+        { src: 'assets/images/photo-15.jpg', caption: 'Updated Primary Bath' }
+      ],
+      summary: 'A thoughtfully restored 1938 coastal veranda house extended with a modern teak-and-glass garden pavilion and private pool in Siolim.',
+      description: [
+        'Tucked amid fruiting mango and palm trees in quiet Sodiem, Siolim, this 1938 double-veranda home pairs restored heritage timber work with a contemporary teak-clad poolside pavilion added in 2023.',
+        'Deep wraparound verandas keep interiors shaded from noon glare, while wide folding glass doors open straight onto the swimming pool and herb garden ten minutes from Morjim and Assagao.'
+      ],
+      features: [
+        'Restored 1938 veranda structure + 2023 pool wing',
+        'Two-story shaded coastal verandas',
+        'Private swimming pool & limestone sun deck',
+        'Ten minutes from Assagao & Morjim Beach',
+        'Clear mutation & freehold Sanad title',
+        'Caretaker room & garden storage'
+      ]
+    },
+    {
+      id: 'banjara-hills-terrace-villa',
+      title: 'Banjara Hills Terrace Villa',
+      address: '122 Road No. 12, Banjara Hills',
+      neighborhood: 'Banjara Hills',
+      city: 'Hyderabad',
+      state: 'Telangana',
+      price: 92000000,
+      type: 'Villa',
+      collection: 'villas',
+      status: 'For Sale',
+      featured: false,
+      bedrooms: 3,
+      bathrooms: 3.5,
+      areaSqFt: 3450,
+      lotSize: '4,200 sq ft Plot',
+      yearBuilt: 2021,
+      renovated: 2024,
+      architect: 'Kulkarni & Rao Architects',
+      materials: 'Honed grey granite cladding, toughened glass balustrades, white oak',
+      exposure: 'North & East Park Views',
+      ownership: 'Freehold',
+      hoaMonthly: 0,
+      annualTax: 58000,
+      advisorId: 'kavitha',
+      coverImage: 'assets/images/photo-02.jpg',
+      gallery: [
+        { src: 'assets/images/photo-02.jpg', caption: 'Stone Terrace & Private Lap Pool' },
+        { src: 'assets/images/photo-11.jpg', caption: 'Main Living & Dining Salon' },
+        { src: 'assets/images/photo-22.jpg', caption: 'Modern Island Kitchen' },
+        { src: 'assets/images/photo-14.jpg', caption: 'Upper Terrace Bedroom' }
+      ],
+      summary: 'A clean-lined two-level stone villa off Road No. 12 in Banjara Hills featuring glass roof terraces and a private courtyard pool.',
+      description: [
+        'Offering independent villa living right inside central Banjara Hills, 122 Road No. 12 arranges three spacious bedroom suites, a sunlit living lounge, and upper viewing terraces around a private swimming pool.',
+        'Close to KBR National Park and major business corridors, the property includes enclosed parking for two cars, full power backup, and a separate utility wing.'
+      ],
+      features: [
+        'Prime central Banjara Hills address',
+        'Private courtyard swimming pool & deck',
+        'Wraparound upper-level glass terrace',
+        'Two-car enclosed stilt garage',
+        'Five minutes from KBR National Park',
+        'Solar rooftop backup & rainwater harvesting'
       ]
     }
   ];
 
   var markets = [
     {
-      city: 'New York',
-      countLabel: 'Tribeca · West Village · SoHo',
-      description: 'Cast-iron full-floor lofts and landmarked single-family townhouses defined by historic brickwork and natural light.'
+      city: 'Mumbai',
+      countLabel: 'Worli · Bandra West · Carmichael Rd',
+      description: 'Sea-facing sky penthouses, single-floor towers, and low-density Pali Hill apartments with RERA-verified carpet clarity.'
     },
     {
-      city: 'Los Angeles',
-      countLabel: 'Silver Lake · Venice',
-      description: 'Indoor-outdoor courtyard villas and hillside modernism shaped around sunlight, concrete, and native gardens.'
+      city: 'New Delhi',
+      countLabel: 'Jor Bagh · Vasant Vihar',
+      description: 'Freehold South Delhi bungalows and park-facing residences near Lodhi Gardens with private lawns and lifts.'
     },
     {
-      city: 'San Francisco',
-      countLabel: 'Pacific Heights · Presidio',
-      description: 'Sky penthouses and sculpted urban villas oriented toward the Bay, the Presidio forest, and coastal horizons.'
+      city: 'Bengaluru',
+      countLabel: 'Sadashivanagar · Indiranagar',
+      description: 'A-Khata courtyard houses and tree-lined residential bungalows designed around cross-ventilation and outdoor decks.'
     },
     {
-      city: 'Seattle',
-      countLabel: 'Madison Park · Bainbridge',
-      description: 'Cedar, basalt, and steel waterfront sanctuaries grounded in Pacific Northwest craft and evergreen serenity.'
+      city: 'Goa',
+      countLabel: 'Assagao · Siolim',
+      description: 'Restored Indo-Portuguese veranda homes and contemporary laterite pool villas across North Goa.'
     },
     {
-      city: 'Austin',
-      countLabel: 'Westlake Hills',
-      description: 'Cut Texas limestone pavilions beneath heritage live oaks, balancing thermal mass with breezy shaded terraces.'
+      city: 'Alibaug',
+      countLabel: 'Mandwa · Sasawane',
+      description: 'NA freehold coastal compounds and teak-lined weekend pool villas ten minutes from the Mandwa Ro-Ro terminal.'
     },
     {
-      city: 'Hudson Valley',
-      countLabel: 'Garrison · Millbrook',
-      description: 'Meadow timber retreats and fieldstone estates offering quiet architectural sanctuary ninety minutes from the city.'
+      city: 'Hyderabad',
+      countLabel: 'Jubilee Hills · Banjara Hills',
+      description: 'Elevated Tandur limestone residences and private pool villas along central residential ridges.'
     }
   ];
 
   var offices = [
     {
-      city: 'New York — Flagship Gallery',
-      address: '142 Mercer Street, 2nd Floor, New York, NY 10012',
-      hours: 'Monday – Saturday, 9:30 AM – 6:00 PM',
-      phone: '+1 (212) 555-0148',
-      email: 'newyork@Aanganandco.example'
+      city: 'Mumbai — Kala Ghoda Studio',
+      address: '18 Rampart Row, Kala Ghoda, Fort, Mumbai 400001',
+      hours: 'Monday – Saturday, 10:00 AM – 6:30 PM',
+      phone: '+91 22 4890 2140',
+      email: 'mumbai@aanganrealty.in'
     },
     {
-      city: 'Los Angeles — West Coast Studio',
-      address: '1108 Abbot Kinney Blvd, Suite B, Venice, CA 90291',
-      hours: 'Monday – Saturday, 10:00 AM – 6:00 PM',
-      phone: '+1 (310) 555-0192',
-      email: 'losangeles@Aanganandco.example'
+      city: 'New Delhi — Khan Market Desk',
+      address: '44B Khan Market, Middle Lane, New Delhi 110003',
+      hours: 'Monday – Saturday, 10:00 AM – 6:30 PM',
+      phone: '+91 11 4652 8810',
+      email: 'delhi@aanganrealty.in'
     },
     {
-      city: 'Seattle — Pacific Northwest Desk',
-      address: '1904 E Madison Street, Seattle, WA 98122',
-      hours: 'By private appointment, Tuesday – Saturday',
-      phone: '+1 (206) 555-0174',
-      email: 'seattle@Aanganandco.example'
+      city: 'Bengaluru — Lavelle Road Studio',
+      address: '14 Walton Road, Off Lavelle Road, Bengaluru 560001',
+      hours: 'Tuesday – Sunday, 10:00 AM – 6:30 PM',
+      phone: '+91 80 4123 7790',
+      email: 'bengaluru@aanganrealty.in'
     }
   ];
 
@@ -685,21 +685,31 @@
       return list;
     },
     formatPrice: function (amount) {
-      return '$' + Number(amount).toLocaleString('en-US');
+      return '₹' + Math.round(Number(amount)).toLocaleString('en-IN');
+    },
+    formatPriceShort: function (amount) {
+      var num = Number(amount);
+      if (num >= 10000000) {
+        return '₹' + (num / 10000000).toFixed(2) + ' Cr';
+      }
+      if (num >= 100000) {
+        return '₹' + (num / 100000).toFixed(2) + ' L';
+      }
+      return '₹' + Math.round(num).toLocaleString('en-IN');
     },
     formatArea: function (sqft) {
-      return Number(sqft).toLocaleString('en-US') + ' sq ft';
+      return Number(sqft).toLocaleString('en-IN') + ' sq ft';
     },
     matchesPriceBucket: function (price, bucket) {
       switch (bucket) {
-        case 'under-2m':
-          return price < 2000000;
-        case '2m-3.5m':
-          return price >= 2000000 && price <= 3500000;
-        case '3.5m-5m':
-          return price > 3500000 && price <= 5000000;
-        case '5m-plus':
-          return price > 5000000;
+        case 'under-10cr':
+          return price < 100000000;
+        case '10cr-18cr':
+          return price >= 100000000 && price <= 180000000;
+        case '18cr-30cr':
+          return price > 180000000 && price <= 300000000;
+        case '30cr-plus':
+          return price > 300000000;
         default:
           return true;
       }

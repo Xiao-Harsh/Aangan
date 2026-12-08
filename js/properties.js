@@ -40,20 +40,38 @@
     };
 
     var PRICE_LABELS = {
-      'under-2m': 'Under $2,000,000',
-      '2m-3.5m': '$2M – $3.5M',
-      '3.5m-5m': '$3.5M – $5M',
-      '5m-plus': '$5,000,000+'
+      'under-10cr': 'Under ₹10 Cr',
+      '10cr-18cr': '₹10 Cr – ₹18 Cr',
+      '18cr-30cr': '₹18 Cr – ₹30 Cr',
+      '30cr-plus': '₹30 Cr+'
     };
+
+    function hasOption(selectEl, value) {
+      if (!selectEl) return false;
+      for (var i = 0; i < selectEl.options.length; i++) {
+        if (selectEl.options[i].value === value) return true;
+      }
+      return false;
+    }
 
     function readParamsIntoState() {
       var params = new URLSearchParams(global.location.search);
       if (params.get('q')) state.q = params.get('q');
-      if (params.get('location')) state.location = params.get('location');
-      if (params.get('type')) state.type = params.get('type');
-      if (params.get('price')) state.price = params.get('price');
-      if (params.get('beds')) state.beds = params.get('beds');
-      if (params.get('sort')) state.sort = params.get('sort');
+      if (params.get('location') && hasOption(locationSelect, params.get('location'))) {
+        state.location = params.get('location');
+      }
+      if (params.get('type') && hasOption(typeSelect, params.get('type'))) {
+        state.type = params.get('type');
+      }
+      if (params.get('price') && hasOption(priceSelect, params.get('price'))) {
+        state.price = params.get('price');
+      }
+      if (params.get('beds') && hasOption(bedsSelect, params.get('beds'))) {
+        state.beds = params.get('beds');
+      }
+      if (params.get('sort') && hasOption(sortSelect, params.get('sort'))) {
+        state.sort = params.get('sort');
+      }
       if (params.get('saved') === '1') state.savedOnly = true;
     }
 
@@ -205,8 +223,7 @@
           list.length +
           '</strong> of ' +
           total +
-          ' architectural ' +
-          (list.length === 1 ? 'residence' : 'residences');
+          (list.length === 1 ? ' residence' : ' residences');
       }
 
       renderActiveChips();

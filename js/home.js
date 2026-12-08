@@ -113,8 +113,12 @@
 
     // Dynamic portfolio stats
     var totalEl = document.getElementById('stat-total-listings');
+    var marketsCountEl = document.getElementById('stat-total-markets');
     var medianEl = document.getElementById('stat-median-price');
+    var officesCountEl = document.getElementById('stat-total-offices');
     if (totalEl) totalEl.textContent = String(EstReal.data.properties.length);
+    if (marketsCountEl) marketsCountEl.textContent = String(EstReal.data.markets.length);
+    if (officesCountEl) officesCountEl.textContent = String(EstReal.data.offices.length);
     if (medianEl) {
       var sorted = EstReal.data.properties
         .map(function (p) {
@@ -125,7 +129,7 @@
         });
       var mid = Math.floor(sorted.length / 2);
       var median = sorted.length % 2 !== 0 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2;
-      medianEl.textContent = '$' + (median / 1000000).toFixed(2) + 'M';
+      medianEl.textContent = EstReal.data.formatPriceShort(median);
     }
 
     renderCollection('featured');

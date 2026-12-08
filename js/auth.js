@@ -132,7 +132,7 @@
             '</div>'
           : '<div class="empty-state">' +
             '  <h3 class="empty-state__title">Your shortlist is currently empty</h3>' +
-            '  <p class="empty-state__copy">Tap the save icon on any property card to curate residences for comparison and private viewings.</p>' +
+            '  <p class="empty-state__copy">Tap the save icon on any property card to shortlist residences for comparison and site visits.</p>' +
             '  <a class="btn btn--primary" href="' +
             EstReal.ui.pageUrl('properties.html') +
             '">Explore Properties</a>' +
@@ -163,7 +163,7 @@
               })
               .join('') +
             '</div>'
-          : '<p class="muted-text">No private viewing inquiries submitted in this browser yet.</p>';
+          : '<p class="muted-text">No site visit inquiries submitted in this browser yet.</p>';
 
       authAccountView.innerHTML =
         '<div class="account-dashboard">' +
@@ -201,7 +201,7 @@
         '    <div class="section-header" style="margin-bottom:1rem;">' +
         '      <div class="section-header__copy">' +
         '        <span class="eyebrow">Activity</span>' +
-        '        <h2 class="heading-md">Recent Viewing &amp; Advisory Inquiries</h2>' +
+        '        <h2 class="heading-md">Recent Site Visit &amp; Advisory Inquiries</h2>' +
         '      </div>' +
         '    </div>' +
         inquiriesHtml +
