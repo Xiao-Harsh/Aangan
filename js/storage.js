@@ -13,7 +13,8 @@
     USERS: 'Aangan_users_v1',
     SESSION: 'Aangan_session_v1',
     INQUIRIES: 'Aangan_inquiries_v1',
-    NEWSLETTER: 'Aangan_newsletter_v1'
+    NEWSLETTER: 'Aangan_newsletter_v1',
+    CUSTOM_PROPERTIES: 'Aangan_custom_properties_v1'
   };
 
   var DEMO_USER = {
@@ -215,6 +216,19 @@
         writeStore(KEYS.NEWSLETTER, list);
       }
       return true;
+    },
+
+    getCustomProperties: function () {
+      var list = readStore(KEYS.CUSTOM_PROPERTIES, []);
+      return Array.isArray(list) ? list : [];
+    },
+
+    addCustomProperty: function (property) {
+      var list = this.getCustomProperties().slice();
+      list.unshift(property);
+      writeStore(KEYS.CUSTOM_PROPERTIES, list);
+      emit('estreal:properties-changed', { property: property });
+      return property;
     }
   };
 

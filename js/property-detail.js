@@ -14,7 +14,8 @@
     EstReal.ui.renderFooter();
 
     var params = new URLSearchParams(global.location.search);
-    var propId = params.get('id') || EstReal.data.properties[0].id;
+    var allProps = EstReal.data.getAllProperties();
+    var propId = params.get('id') || allProps[0].id;
     var property = EstReal.data.getPropertyById(propId);
 
     var container = document.getElementById('property-detail-root');
@@ -40,7 +41,7 @@
     var user = EstReal.storage.getCurrentUser();
     var activeIndex = 0;
 
-    var similar = EstReal.data.properties
+    var similar = EstReal.data.getAllProperties()
       .filter(function (p) {
         return p.id !== property.id;
       })

@@ -11,7 +11,7 @@
     // Support central entry routing via index.html?page=properties|property|about|contact|login
     var entryParams = new URLSearchParams(global.location.search);
     var routePage = entryParams.get('page');
-    var validPages = ['properties', 'property', 'about', 'contact', 'login'];
+    var validPages = ['properties', 'property', 'add-property', 'about', 'contact', 'login'];
     if (routePage && validPages.indexOf(routePage) !== -1) {
       entryParams.delete('page');
       var forwardQs = entryParams.toString();
@@ -53,12 +53,13 @@
 
     function renderCollection(collectionKey) {
       if (!gridEl) return;
-      var items = EstReal.data.properties.filter(function (prop) {
+      var allProps = EstReal.data.getAllProperties();
+      var items = allProps.filter(function (prop) {
         if (collectionKey === 'featured') return prop.featured;
         return prop.collection === collectionKey;
       });
       if (items.length === 0) {
-        items = EstReal.data.properties.slice(0, 6);
+        items = allProps.slice(0, 6);
       }
       gridEl.innerHTML = items.slice(0, 6).map(EstReal.ui.renderPropertyCard).join('');
     }
@@ -77,7 +78,7 @@
     if (marketsEl) {
       marketsEl.innerHTML = EstReal.data.markets
         .map(function (m) {
-          var count = EstReal.data.properties.filter(function (p) {
+          var count = EstReal.data.getAllProperties().filter(function (p) {
             return p.city === m.city;
           }).length;
           return (
@@ -112,15 +113,16 @@
     }
 
     // Dynamic portfolio stats
+    var allProps = EstReal.data.getAllProperties();
     var totalEl = document.getElementById('stat-total-listings');
     var marketsCountEl = document.getElementById('stat-total-markets');
     var medianEl = document.getElementById('stat-median-price');
     var officesCountEl = document.getElementById('stat-total-offices');
-    if (totalEl) totalEl.textContent = String(EstReal.data.properties.length);
+    if (totalEl) totalEl.textContent = String(allProps.length);
     if (marketsCountEl) marketsCountEl.textContent = String(EstReal.data.markets.length);
     if (officesCountEl) officesCountEl.textContent = String(EstReal.data.offices.length);
     if (medianEl) {
-      var sorted = EstReal.data.properties
+      var sorted = allProps
         .map(function (p) {
           return p.price;
         })

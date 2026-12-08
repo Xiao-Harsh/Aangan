@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Add Property — Aangan &amp; Co.</title>
+  <meta name="description" content="Submit a new Indian residential property listing with full specifications, INR pricing, and validation.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+</head>
+<body data-root="..">
+  <header id="site-header"></header>
+
+  <main>
+    <section class="page-header">
+      <div class="container">
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+          <a href="../index.html">Home</a>
+          <span aria-hidden="true">/</span>
+          <a href="properties.html">Properties</a>
+          <span aria-hidden="true">/</span>
+          <span>Add Property</span>
+        </nav>
+        <div class="page-header__row">
+          <div class="page-header__copy">
+            <span class="eyebrow">List With Us</span>
+            <h1 class="heading-lg">Add a Property Listing</h1>
+            <p class="lead-text">
+              Publish a new Indian residential listing to the directory with validated specifications, INR valuation, and instant detail page generation.
+            </p>
+          </div>
+          <a class="btn btn--outline" href="properties.html">Browse Directory</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container contact-layout">
+        <div>
+          <span class="eyebrow">Live Card Preview</span>
+          <h2 class="heading-md" style="margin-top:0.5rem; margin-bottom:0.65rem;">Directory Preview</h2>
+          <p class="muted-text" style="margin-bottom:1.5rem;">
+            Your listing appears in the property catalog, search filters, and detail view immediately after validation passes.
+          </p>
+          <div id="add-property-preview"></div>
+        </div>
+
+        <div class="contact-panel">
+          <h2 class="heading-md" style="margin-bottom:0.4rem;">Property Details</h2>
+          <p class="muted-text" style="font-size:0.875rem; margin-bottom:1.5rem;">
+            All required fields are validated before adding the residence to the active catalog.
+          </p>
+
+          <div class="form-banner form-banner--error" id="add-prop-error-banner" role="alert" style="margin-bottom:1.25rem;"></div>
+          <div class="form-banner form-banner--success" id="add-prop-success-banner" role="status" style="margin-bottom:1.25rem;"></div>
+
+          <form class="stack-form" id="add-property-form" novalidate>
+            <div class="field">
+              <label class="field__label" for="prop-title">Property Title *</label>
+              <input class="input" type="text" id="prop-title" required placeholder="e.g., Malabar Hill Sea-View Residence">
+              <span class="field__error" data-error-for="prop-title"></span>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field">
+                <label class="field__label" for="prop-type">Property Type *</label>
+                <select class="select" id="prop-type" required>
+                  <option value="">Select type</option>
+                  <option value="Bungalow">Bungalow</option>
+                  <option value="Villa">Villa</option>
+                  <option value="Apartment">Apartment</option>
+                  <option value="Penthouse">Penthouse</option>
+                </select>
+                <span class="field__error" data-error-for="prop-type"></span>
+              </div>
+              <div class="field">
+                <label class="field__label" for="prop-city">City *</label>
+                <select class="select" id="prop-city" required>
+                  <option value="">Select city</option>
+                  <option value="Mumbai">Mumbai</option>
+                  <option value="New Delhi">New Delhi</option>
+                  <option value="Bengaluru">Bengaluru</option>
+                  <option value="Goa">Goa</option>
+                  <option value="Alibaug">Alibaug</option>
+                  <option value="Hyderabad">Hyderabad</option>
+                  <option value="Pune">Pune</option>
+                  <option value="Gurugram">Gurugram</option>
+                  <option value="Chennai">Chennai</option>
+                </select>
+                <span class="field__error" data-error-for="prop-city"></span>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field">
+                <label class="field__label" for="prop-neighborhood">Neighbourhood / Locality *</label>
+                <input class="input" type="text" id="prop-neighborhood" required placeholder="e.g., Worli, Indiranagar, Assagao">
+                <span class="field__error" data-error-for="prop-neighborhood"></span>
+              </div>
+              <div class="field">
+                <label class="field__label" for="prop-status">Listing Status</label>
+                <select class="select" id="prop-status">
+                  <option value="New Listing" selected>New Listing</option>
+                  <option value="For Sale">For Sale</option>
+                  <option value="Open House">Open House</option>
+                  <option value="Private Offering">Private Offering</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="prop-address">Street Address *</label>
+              <input class="input" type="text" id="prop-address" required placeholder="e.g., 14 Nargis Dutt Road, Pali Hill">
+              <span class="field__error" data-error-for="prop-address"></span>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field">
+                <label class="field__label" for="prop-price">Asking Price (INR ₹) *</label>
+                <input class="input tabular" type="number" id="prop-price" required min="1000000" step="100000" placeholder="e.g., 145000000">
+                <span class="muted-text tabular" id="prop-price-hint" style="font-size:0.78rem;">Enter amount in rupees (e.g., 145000000 = ₹14.50 Cr)</span>
+                <span class="field__error" data-error-for="prop-price"></span>
+              </div>
+              <div class="field">
+                <label class="field__label" for="prop-area">Carpet / Built-up Area (sq ft) *</label>
+                <input class="input tabular" type="number" id="prop-area" required min="300" max="50000" placeholder="e.g., 3200">
+                <span class="field__error" data-error-for="prop-area"></span>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field">
+                <label class="field__label" for="prop-bedrooms">Bedrooms *</label>
+                <input class="input tabular" type="number" id="prop-bedrooms" required min="1" max="12" value="3">
+                <span class="field__error" data-error-for="prop-bedrooms"></span>
+              </div>
+              <div class="field">
+                <label class="field__label" for="prop-bathrooms">Bathrooms *</label>
+                <input class="input tabular" type="number" id="prop-bathrooms" required min="1" max="12" step="0.5" value="3">
+                <span class="field__error" data-error-for="prop-bathrooms"></span>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field">
+                <label class="field__label" for="prop-year">Year Built *</label>
+                <input class="input tabular" type="number" id="prop-year" required min="1900" max="2026" value="2023">
+                <span class="field__error" data-error-for="prop-year"></span>
+              </div>
+              <div class="field">
+                <label class="field__label" for="prop-ownership">Title &amp; Ownership</label>
+                <select class="select" id="prop-ownership">
+                  <option value="Freehold">Freehold</option>
+                  <option value="Freehold (A-Khata)">Freehold (A-Khata)</option>
+                  <option value="Freehold NA Plot">Freehold NA Plot</option>
+                  <option value="Freehold Co-operative Society">Freehold Co-operative Society</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="field">
+                <label class="field__label" for="prop-architect">Architect / Studio</label>
+                <input class="input" type="text" id="prop-architect" placeholder="e.g., Studio Kora Mumbai">
+              </div>
+              <div class="field">
+                <label class="field__label" for="prop-lot">Plot / Outdoor Details</label>
+                <input class="input" type="text" id="prop-lot" placeholder="e.g., 4,200 sq ft Plot or Private Deck">
+              </div>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="prop-image">Cover Photograph</label>
+              <select class="select" id="prop-image">
+                <option value="assets/images/photo-01.jpg">Modern Courtyard Bungalow (Dusk)</option>
+                <option value="assets/images/photo-02.jpg">Limestone Pool Villa</option>
+                <option value="assets/images/photo-04.jpg">Timber-Louver Residence</option>
+                <option value="assets/images/photo-05.jpg">Boutique Brick Apartment Building</option>
+                <option value="assets/images/photo-06.jpg">Coastal Palm Pool Villa</option>
+                <option value="assets/images/photo-08.jpg">Heritage Veranda &amp; Garden Wing</option>
+                <option value="assets/images/photo-09.jpg">Cantilevered Stone Villa</option>
+                <option value="assets/images/photo-17.jpg">Teak Soffit &amp; Lap Pool Villa</option>
+                <option value="assets/images/photo-21.jpg">High-Rise Corner Living Salon</option>
+                <option value="assets/images/photo-dusk-villa.jpg">Rooftop Plunge Pool Sky Penthouse</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="prop-description">Property Description *</label>
+              <textarea
+                class="textarea"
+                id="prop-description"
+                required
+                placeholder="Describe the layout, daylight orientation, outdoor space, and key location advantages (minimum 20 characters)."
+              ></textarea>
+              <span class="field__error" data-error-for="prop-description"></span>
+            </div>
+
+            <div class="field">
+              <label class="field__label" for="prop-features">Key Features (Comma-Separated)</label>
+              <input class="input" type="text" id="prop-features" placeholder="e.g., Private Lift, Two Covered Car Parks, Rainwater Harvesting">
+            </div>
+
+            <button class="btn btn--primary" type="submit">Publish Property Listing</button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="site-footer"></footer>
+
+  <script defer src="../js/data.js"></script>
+  <script defer src="../js/storage.js"></script>
+  <script defer src="../js/components.js"></script>
+  <script defer src="../js/add-property.js"></script>
+</body>
+</html>

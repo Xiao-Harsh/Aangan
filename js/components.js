@@ -84,6 +84,7 @@
     return [
       { id: 'home', label: 'Home', href: homeUrl(), active: activePage === 'home' },
       { id: 'properties', label: 'Properties', href: pageUrl('properties.html'), active: activePage === 'properties' },
+      { id: 'add-property', label: 'Add Property', href: pageUrl('add-property.html'), active: activePage === 'add-property' },
       { id: 'about', label: 'About', href: pageUrl('about.html'), active: activePage === 'about' },
       { id: 'contact', label: 'Contact', href: pageUrl('contact.html'), active: activePage === 'contact' }
     ];

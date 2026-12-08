@@ -118,7 +118,7 @@
       var qLower = state.q.trim().toLowerCase();
       var favs = EstReal.storage.getFavorites();
 
-      var list = EstReal.data.properties.filter(function (prop) {
+      var list = EstReal.data.getAllProperties().filter(function (prop) {
         if (state.savedOnly && favs.indexOf(prop.id) === -1) return false;
         if (state.location !== 'all' && prop.city !== state.location) return false;
         if (state.type !== 'all' && prop.type !== state.type) return false;
@@ -215,7 +215,7 @@
 
     function renderCatalog() {
       var list = filterAndSort();
-      var total = EstReal.data.properties.length;
+      var total = EstReal.data.getAllProperties().length;
 
       if (resultsCountEl) {
         resultsCountEl.innerHTML =

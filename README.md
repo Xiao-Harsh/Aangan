@@ -28,7 +28,7 @@
   - Hero showcase with a quick-search bar (`City`, `Property Type`, `Budget`) forwarding selected filters to the property directory.
   - Live portfolio metrics strip (`12` active listings, `6` Indian markets, dynamically calculated median listing price of `₹16.85 Cr`, and `3` advisory studios).
   - Collection tabs (`Featured`, `Bungalows`, `Villas`, `Apartments & Penthouses`) and Indian market cards.
-  - Query-string entry routing (`index.html?page=properties|property|about|contact|login`) forwarding extra parameters.
+  - Query-string entry routing (`index.html?page=properties|property|add-property|about|contact|login`) forwarding extra parameters.
 
 - **Property Directory (`pages/properties.html`)**
   - Live keyword search across neighbourhood, street address, architect, and listing description.
@@ -41,6 +41,10 @@
   - Headline price in `₹ Cr`, calculated per-sq-ft rate (`₹ / sq ft`), carpet/built-up area, plot/outdoor details, orientation, Indian title & ownership type (`Freehold`, `Freehold (A-Khata)`, `Freehold NA Plot`, `Freehold Co-operative Society`), annual municipal tax (`₹ / yr`), and monthly society maintenance (`₹ / mo`).
   - Real-time **Home Loan & EMI Estimator** using Indian lending defaults (**`25%`** down payment, **`8.50% p.a.`** interest rate, **`20 Years`** tenure; adjustable across `20%`–`40%` down payment and `15`–`30` year tenures), displaying monthly EMI plus municipal tax and society maintenance in `en-IN` rupee formatting.
   - Assigned regional partner card, validated site visit request form, and similar residences.
+
+- **Add Property Form (`pages/add-property.html`)**
+  - Validated listing submission form (title, property type, Indian city, locality, address, INR asking price with live `₹ Cr / L` preview, carpet/built-up area, bedrooms, bathrooms, year built, ownership type, and description).
+  - Live property card preview and `localStorage` persistence (`Aangan_custom_properties_v1`) so newly added listings appear immediately in the directory, filters, and property detail view.
 
 - **Client Account & Shortlist (`pages/login.html`)**
   - Local Sign In and Create Account flows with validation, password toggles, and one-click demo client sign-in (*Ananya Mehta*, Mumbai).
@@ -58,6 +62,7 @@
 | :--- | :--- | :--- |
 | **Home** | `index.html` | Hero search, portfolio metrics, collection tabs, and Indian market cards |
 | **Properties** | `pages/properties.html` | Keyword search, multi-criteria filtering, sorting, active chips, and saved view |
+| **Add Property** | `pages/add-property.html` | Validated listing form, live card preview, and custom listing persistence |
 | **Property Details** | `pages/property.html?id=<id>` | Lightbox gallery, Indian title/tax specs, EMI estimator, and site visit form |
 | **About** | `pages/about.html` | Advisory overview, methodology, and senior partner profiles |
 | **Contact** | `pages/contact.html` | Indian studio offices and validated inquiry / valuation form |
@@ -123,12 +128,14 @@ Aangan/
 │   ├── components.js             # Path-aware header, footer, property cards, drawer & toasts
 │   ├── home.js                   # Hero search, collection tabs, markets grid & stats
 │   ├── properties.js             # Catalog filtering, sorting, chips & URL query sync
+│   ├── add-property.js           # Add property form validation, live preview & persistence
 │   ├── property-detail.js        # Gallery lightbox, EMI calculator & site visit form
 │   ├── about.js                  # Senior partner directory rendering
 │   ├── contact.js                # Indian studio offices & validated contact/valuation form
 │   └── auth.js                   # Sign in, registration & client shortlist dashboard
 └── pages/
     ├── properties.html           # Filterable & sortable property catalog
+    ├── add-property.html         # Validated Add Property form & live card preview
     ├── property.html             # Individual property details & EMI calculator
     ├── about.html                # Advisory overview & partners
     ├── contact.html              # Studios & inquiry form
@@ -175,6 +182,7 @@ Then open `http://localhost:8000/index.html`.
   - `Aangan_session_v1` — Active signed-in session
   - `Aangan_inquiries_v1` — Site visit & contact submissions (up to 25 most recent)
   - `Aangan_newsletter_v1` — Footer listing alert subscriptions
+  - `Aangan_custom_properties_v1` — User-submitted property listings
 
 ---
 

@@ -656,30 +656,40 @@
     advisors: advisors,
     markets: markets,
     offices: offices,
+    getAllProperties: function () {
+      var custom =
+        EstReal.storage && typeof EstReal.storage.getCustomProperties === 'function'
+          ? EstReal.storage.getCustomProperties()
+          : [];
+      return custom.concat(properties);
+    },
     getPropertyById: function (id) {
-      for (var i = 0; i < properties.length; i++) {
-        if (properties[i].id === id) return properties[i];
+      var all = this.getAllProperties();
+      for (var i = 0; i < all.length; i++) {
+        if (all[i].id === id) return all[i];
       }
       return null;
     },
     getLocations: function () {
+      var all = this.getAllProperties();
       var seen = {};
       var list = [];
-      for (var i = 0; i < properties.length; i++) {
-        if (!seen[properties[i].city]) {
-          seen[properties[i].city] = true;
-          list.push(properties[i].city);
+      for (var i = 0; i < all.length; i++) {
+        if (!seen[all[i].city]) {
+          seen[all[i].city] = true;
+          list.push(all[i].city);
         }
       }
       return list;
     },
     getTypes: function () {
+      var all = this.getAllProperties();
       var seen = {};
       var list = [];
-      for (var i = 0; i < properties.length; i++) {
-        if (!seen[properties[i].type]) {
-          seen[properties[i].type] = true;
-          list.push(properties[i].type);
+      for (var i = 0; i < all.length; i++) {
+        if (!seen[all[i].type]) {
+          seen[all[i].type] = true;
+          list.push(all[i].type);
         }
       }
       return list;
