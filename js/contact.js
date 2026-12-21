@@ -59,8 +59,19 @@
     var banner = document.getElementById('contact-success-banner');
 
     if (form) {
+      var msgInputEl = document.getElementById('contact-message');
+      [nameInput, emailInput, msgInputEl].forEach(function (fieldEl) {
+        if (!fieldEl) return;
+        fieldEl.addEventListener('input', function () {
+          fieldEl.classList.remove('input--invalid', 'textarea--invalid');
+          var err = form.querySelector('[data-error-for="' + fieldEl.id + '"]');
+          if (err) err.textContent = '';
+        });
+      });
+
       form.addEventListener('submit', function (e) {
         e.preventDefault();
+        banner.classList.remove('is-visible');
         var nameVal = (nameInput.value || '').trim();
         var emailVal = (emailInput.value || '').trim();
         var phoneVal = (document.getElementById('contact-phone').value || '').trim();
@@ -81,22 +92,29 @@
         msgInput.classList.remove('textarea--invalid');
 
         var valid = true;
+        var firstInvalid = null;
         if (nameVal.length < 2) {
           errName.textContent = 'Please enter your full name.';
           nameInput.classList.add('input--invalid');
+          if (!firstInvalid) firstInvalid = nameInput;
           valid = false;
         }
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
           errEmail.textContent = 'Please enter a valid email address.';
           emailInput.classList.add('input--invalid');
+          if (!firstInvalid) firstInvalid = emailInput;
           valid = false;
         }
         if (msgVal.length < 10) {
           errMsg.textContent = 'Please provide a brief note (at least 10 characters).';
           msgInput.classList.add('textarea--invalid');
+          if (!firstInvalid) firstInvalid = msgInput;
           valid = false;
         }
-        if (!valid) return;
+        if (!valid) {
+          if (firstInvalid && firstInvalid.focus) firstInvalid.focus();
+          return;
+        }
 
         var record = EstReal.storage.saveInquiry({
           type: topicVal,

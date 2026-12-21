@@ -33,7 +33,6 @@
       return;
     }
 
-    document.title = property.title + ' — Aangan & Co.';
 
     var advisor = EstReal.data.advisors[property.advisorId] || EstReal.data.advisors.meera;
     var saved = EstReal.storage.isFavorite(property.id);
@@ -56,7 +55,14 @@
     var badgeClass =
       property.status === 'Private Offering' ? 'status-badge status-badge--dark' : 'status-badge';
 
-    var thumbsHtml = property.gallery
+    var gallery =
+      Array.isArray(property.gallery) && property.gallery.length
+        ? property.gallery
+        : [{ src: property.coverImage || 'assets/images/photo-01.jpg', caption: property.title }];
+    var descriptions = Array.isArray(property.description) ? property.description : [];
+    var features = Array.isArray(property.features) ? property.features : [];
+
+    var thumbsHtml = gallery
       .slice(1, 4)
       .map(function (img, idx) {
         var realIdx = idx + 1;
@@ -79,13 +85,13 @@
       })
       .join('');
 
-    var paragraphsHtml = property.description
+    var paragraphsHtml = descriptions
       .map(function (p) {
         return '<p>' + esc(p) + '</p>';
       })
       .join('');
 
-    var featuresHtml = property.features
+    var featuresHtml = features
       .map(function (f) {
         return '<li>' + esc(f) + '</li>';
       })
@@ -134,13 +140,13 @@
       '  <div class="gallery-grid" aria-label="Property photographs">' +
       '    <div class="gallery-main" id="gallery-main-stage" role="button" tabindex="0" aria-label="Open full-screen gallery">' +
       '      <img id="gallery-main-img" src="' +
-      esc(EstReal.ui.assetUrl(property.gallery[0].src)) +
+      esc(EstReal.ui.assetUrl(gallery[0].src)) +
       '" alt="' +
-      esc(property.title + ' — ' + property.gallery[0].caption) +
+      esc(property.title + ' — ' + gallery[0].caption) +
       '">' +
       '      <span class="gallery-caption-pill" id="gallery-main-caption">' +
-      esc(property.gallery[0].caption) +
-      ' · Click to expand</span>' +
+      esc(gallery[0].caption) +
+      ' · Expand</span>' +
       '    </div>' +
       '    <div class="gallery-side">' +
       thumbsHtml +
@@ -375,26 +381,48 @@
     var lightboxNext = document.getElementById('lightbox-next');
     var lightboxClose = document.getElementById('lightbox-close');
 
-    function setMainGallery(index) {
-      activeIndex = (index + property.gallery.length) % property.gallery.length;
-      var item = property.gallery[activeIndex];
-      mainImg.src = EstReal.ui.assetUrl(item.src);
+    var requestedIndex = activeIndex;
+    async function setMainGallery(index) {
+      var next = (index + gallery.length) % gallery.length;
+      requestedIndex = next;
+      if (next === activeIndex) return;
+
+      var item = gallery[next];
+      var photo = new Image();
+      photo.src = EstReal.ui.assetUrl(item.src);
+      try {
+        if (photo.decode) await photo.decode();
+      } catch (error) {
+        if (next === requestedIndex) {
+          requestedIndex = activeIndex;
+          EstReal.ui.showToast('Could not load this photo.');
+        }
+        return;
+      }
+      // A newer click may have arrived while this photograph decoded.
+      if (next !== requestedIndex || next === activeIndex) return;
+      activeIndex = next;
+      mainImg.src = photo.src;
       mainImg.alt = property.title + ' — ' + item.caption;
-      mainCaption.textContent = item.caption + ' · Click to expand';
+      mainCaption.textContent = item.caption + ' · Expand';
       document.querySelectorAll('[data-gallery-idx]').forEach(function (thumb) {
         thumb.classList.toggle('is-active', Number(thumb.getAttribute('data-gallery-idx')) === activeIndex);
       });
       if (lightbox && lightbox.classList.contains('is-open')) {
         updateLightboxContent();
       }
+      var visibleImg = lightbox && lightbox.classList.contains('is-open') ? lightboxImg : mainImg;
+      if (visibleImg.animate && global.matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+        visibleImg.animate([{ opacity: 0.65 }, { opacity: 1 }], { duration: 200, easing: 'ease-out' });
+      }
     }
 
     function updateLightboxContent() {
-      var item = property.gallery[activeIndex];
+      var item = gallery[activeIndex];
       lightboxImg.src = EstReal.ui.assetUrl(item.src);
       lightboxImg.alt = property.title + ' — ' + item.caption;
       lightboxCaption.textContent = property.title + ' · ' + item.caption;
-      lightboxCounter.textContent = activeIndex + 1 + ' / ' + property.gallery.length;
+      lightboxCounter.textContent = activeIndex + 1 + ' / ' + gallery.length;
     }
 
     function openLightbox() {
@@ -411,6 +439,7 @@
       lightbox.classList.remove('is-open');
       lightbox.setAttribute('aria-hidden', 'true');
       document.body.style.overflow = '';
+      if (mainStage && mainStage.focus) mainStage.focus();
     }
 
     document.querySelectorAll('[data-gallery-idx]').forEach(function (btn) {
@@ -429,8 +458,8 @@
       });
     }
 
-    if (lightboxPrev) lightboxPrev.addEventListener('click', function () { setMainGallery(activeIndex - 1); });
-    if (lightboxNext) lightboxNext.addEventListener('click', function () { setMainGallery(activeIndex + 1); });
+    if (lightboxPrev) lightboxPrev.addEventListener('click', function () { setMainGallery(requestedIndex - 1); });
+    if (lightboxNext) lightboxNext.addEventListener('click', function () { setMainGallery(requestedIndex + 1); });
     if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
     if (lightbox) {
       lightbox.addEventListener('click', function (e) {
@@ -441,8 +470,8 @@
     document.addEventListener('keydown', function (e) {
       if (!lightbox || !lightbox.classList.contains('is-open')) return;
       if (e.key === 'Escape') closeLightbox();
-      else if (e.key === 'ArrowLeft') setMainGallery(activeIndex - 1);
-      else if (e.key === 'ArrowRight') setMainGallery(activeIndex + 1);
+      else if (e.key === 'ArrowLeft') setMainGallery(requestedIndex - 1);
+      else if (e.key === 'ArrowRight') setMainGallery(requestedIndex + 1);
     });
 
     // Share button
@@ -505,12 +534,28 @@
     var successBanner = document.getElementById('viewing-success-banner');
     var dateInput = document.getElementById('req-date');
     if (dateInput) {
-      dateInput.min = new Date().toISOString().slice(0, 10);
+      var now = new Date();
+      var yyyy = now.getFullYear();
+      var mm = String(now.getMonth() + 1).padStart(2, '0');
+      var dd = String(now.getDate()).padStart(2, '0');
+      dateInput.min = yyyy + '-' + mm + '-' + dd;
     }
 
     if (reqForm) {
+      var reqNameEl = document.getElementById('req-name');
+      var reqEmailEl = document.getElementById('req-email');
+      [reqNameEl, reqEmailEl].forEach(function (fieldEl) {
+        if (!fieldEl) return;
+        fieldEl.addEventListener('input', function () {
+          fieldEl.classList.remove('input--invalid');
+          var err = reqForm.querySelector('[data-error-for="' + fieldEl.id + '"]');
+          if (err) err.textContent = '';
+        });
+      });
+
       reqForm.addEventListener('submit', function (e) {
         e.preventDefault();
+        successBanner.classList.remove('is-visible');
         var nameEl = document.getElementById('req-name');
         var emailEl = document.getElementById('req-email');
         var msgEl = document.getElementById('req-message');
@@ -525,17 +570,23 @@
         emailEl.classList.remove('input--invalid');
 
         var valid = true;
+        var firstInvalid = null;
         if (nameVal.length < 2) {
           errName.textContent = 'Please enter your name.';
           nameEl.classList.add('input--invalid');
+          if (!firstInvalid) firstInvalid = nameEl;
           valid = false;
         }
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailVal)) {
           errEmail.textContent = 'Please enter a valid email address.';
           emailEl.classList.add('input--invalid');
+          if (!firstInvalid) firstInvalid = emailEl;
           valid = false;
         }
-        if (!valid) return;
+        if (!valid) {
+          if (firstInvalid && firstInvalid.focus) firstInvalid.focus();
+          return;
+        }
 
         var record = EstReal.storage.saveInquiry({
           type: 'Private Viewing',

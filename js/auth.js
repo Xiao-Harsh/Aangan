@@ -34,6 +34,18 @@
       }
     }
 
+    function resetPasswordFields() {
+      ['signin-password', 'reg-password'].forEach(function (id) {
+        var input = document.getElementById(id);
+        if (input) {
+          input.value = '';
+          input.type = 'password';
+        }
+        var toggle = document.querySelector('[data-toggle-password="' + id + '"]');
+        if (toggle) toggle.textContent = 'Show';
+      });
+    }
+
     function switchMode(mode) {
       setAuthError('');
       var isSignIn = mode === 'signin';
@@ -77,6 +89,7 @@
           setAuthError(res.error);
           return;
         }
+        resetPasswordFields();
         EstReal.ui.showToast('Signed in as ' + res.user.name + '.');
         renderAuthState();
       });
@@ -100,6 +113,7 @@
           setAuthError(res.error);
           return;
         }
+        resetPasswordFields();
         EstReal.ui.showToast('Account created. Welcome, ' + res.user.name + '.');
         renderAuthState();
       });
@@ -212,6 +226,8 @@
       if (logoutBtn) {
         logoutBtn.addEventListener('click', function () {
           EstReal.storage.logout();
+          resetPasswordFields();
+          setAuthError('');
           EstReal.ui.showToast('You have been signed out.');
           renderAuthState();
         });

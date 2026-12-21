@@ -102,6 +102,14 @@
       };
 
       previewHost.innerHTML = EstReal.ui.renderPropertyCard(sample);
+      var previewControls = previewHost.querySelectorAll('a, [data-fav-toggle]');
+      for (var i = 0; i < previewControls.length; i++) {
+        previewControls[i].setAttribute('tabindex', '-1');
+        previewControls[i].setAttribute('aria-disabled', 'true');
+        if (previewControls[i].hasAttribute('data-fav-toggle')) {
+          previewControls[i].removeAttribute('data-fav-toggle');
+        }
+      }
     }
 
     function clearFieldError(el) {
@@ -176,6 +184,19 @@
         errors: errors,
         firstInvalid: firstInvalid
       };
+    }
+
+    if (previewHost) {
+      previewHost.addEventListener(
+        'click',
+        function (e) {
+          if (e.target.closest('a, button')) {
+            e.preventDefault();
+            e.stopPropagation();
+          }
+        },
+        true
+      );
     }
 
     if (form) {
@@ -287,6 +308,9 @@
           EstReal.ui.pageUrl('properties.html') +
           '" style="text-decoration:underline; font-weight:600;">Browse Directory</a>';
         successBanner.classList.add('is-visible');
+        if (typeof successBanner.scrollIntoView === 'function') {
+          successBanner.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
         EstReal.ui.showToast('Added "' + newProperty.title + '" to the property catalog.');
 
         form.reset();

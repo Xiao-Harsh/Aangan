@@ -223,19 +223,14 @@
           list.length +
           '</strong> of ' +
           total +
-          (list.length === 1 ? ' residence' : ' residences');
+          (total === 1 ? ' residence' : ' residences');
       }
 
       renderActiveChips();
       syncUrlFromState();
 
-      if (list.length === 0) {
-        gridEl.innerHTML = '';
-        emptyEl.hidden = false;
-      } else {
-        emptyEl.hidden = true;
-        gridEl.innerHTML = list.map(EstReal.ui.renderPropertyCard).join('');
-      }
+      emptyEl.hidden = list.length !== 0;
+      EstReal.ui.updatePropertyGrid(gridEl, list);
     }
 
     function resetAllFilters() {

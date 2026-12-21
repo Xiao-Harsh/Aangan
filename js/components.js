@@ -236,8 +236,53 @@
     document.body.appendChild(backdrop);
     document.body.appendChild(drawer);
 
+    setupNavIndicator(host.querySelector('.nav-links'));
     setupMobileMenu(host, backdrop, drawer);
     setupStickyScroll(host);
+  }
+
+  function setupNavIndicator(nav) {
+    var active = nav.querySelector('.is-active');
+    var links = nav.querySelectorAll('.nav-link');
+    var hovered = null;
+    if (active) active.setAttribute('aria-current', 'page');
+
+    function update() {
+      var target = hovered || nav.querySelector('.nav-link:focus-visible') || active;
+      nav.classList.toggle('has-indicator', Boolean(target));
+      if (!target) return;
+      var bounds = nav.getBoundingClientRect();
+      if (!bounds.width) return;
+      var rect = target.getBoundingClientRect();
+      nav.style.setProperty('--indicator-x', (rect.left - bounds.left) + 'px');
+      nav.style.setProperty('--indicator-scale', rect.width / bounds.width);
+    }
+
+    links.forEach(function (link) {
+      link.addEventListener('pointerenter', function () {
+        hovered = link;
+        update();
+      });
+    });
+    function reset() {
+      hovered = null;
+      update();
+    }
+    nav.addEventListener('pointerleave', reset);
+    nav.addEventListener('focusin', function (event) {
+      if (event.target.matches(':focus-visible')) reset();
+    });
+    nav.addEventListener('focusout', function () {
+      requestAnimationFrame(update);
+    });
+    global.addEventListener('pageshow', reset);
+    if (global.ResizeObserver) {
+      var observer = new ResizeObserver(update);
+      links.forEach(function (link) { observer.observe(link); });
+    } else {
+      global.addEventListener('resize', update);
+    }
+    update();
   }
 
   function setupMobileMenu(header, backdrop, drawer) {
@@ -266,6 +311,24 @@
     openBtn.addEventListener('click', openMenu);
     closeBtn.addEventListener('click', closeMenu);
     backdrop.addEventListener('click', closeMenu);
+
+    drawer.addEventListener('click', function (e) {
+      if (e.target.closest('a')) {
+        closeMenu();
+      }
+    });
+
+    global.addEventListener('resize', function () {
+      if (openBtn.getClientRects().length === 0 && drawer.classList.contains('is-open')) {
+        closeMenu();
+      }
+    });
+
+    global.addEventListener('pageshow', function () {
+      if (drawer.classList.contains('is-open')) {
+        closeMenu();
+      }
+    });
 
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && drawer.classList.contains('is-open')) {
@@ -408,7 +471,7 @@
       '    </div>' +
       '  </div>' +
       '  <div class="footer-bottom">' +
-      '    <p>&copy; 2026 Aangan &amp; Co. Private Limited · RERA-Compliant Residential Advisory.</p>' +
+      '    <p>&copy; 2026 Aangan &amp; Co. Architectural Realty Pvt. Ltd. · MahaRERA Reg. No. A51900042817 · Registered Residential Advisory.</p>' +
       '    <p>Mumbai · New Delhi · Bengaluru · Goa · Alibaug · Hyderabad</p>' +
       '  </div>' +
       '</div>';
@@ -429,6 +492,27 @@
         showToast('Subscribed to Aangan & Co. listing updates.');
       });
     }
+  }
+
+  function updatePropertyGrid(grid, properties) {
+    var cards = new Map();
+    Array.from(grid.children).forEach(function (card) {
+      cards.set(card.dataset.propertyId, card);
+    });
+
+    properties.forEach(function (property, index) {
+      var id = String(property.id);
+      var card = cards.get(id);
+      var current = grid.children[index];
+      if (!card) {
+        if (current) current.insertAdjacentHTML('beforebegin', renderPropertyCard(property));
+        else grid.insertAdjacentHTML('beforeend', renderPropertyCard(property));
+      } else {
+        if (current !== card) grid.insertBefore(card, current);
+        cards.delete(id);
+      }
+    });
+    cards.forEach(function (card) { card.remove(); });
   }
 
   function renderPropertyCard(property) {
@@ -575,6 +659,7 @@
     renderFooter: renderFooter,
     syncHeaderState: syncHeaderState,
     renderPropertyCard: renderPropertyCard,
+    updatePropertyGrid: updatePropertyGrid,
     populateSelectOptions: populateSelectOptions
   };
 })(window);

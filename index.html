@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Aangan &amp; Co. — Indian Residential Advisory</title>
+  <title>Aangan &amp; Co.</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <meta name="description" content="An independent residential advisory presenting freehold bungalows, coastal villas, and city residences across Mumbai, New Delhi, Bengaluru, Goa, Alibaug, and Hyderabad.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,12 +25,11 @@
         >
         <div class="hero__scrim" aria-hidden="true"></div>
         <div class="container hero__content">
-          <span class="eyebrow hero__eyebrow">Selected Indian Residences</span>
           <h1 class="heading-xl hero__title">
-            Homes of enduring <em>craft</em> across India’s finest neighbourhoods.
+            Distinctive <em>homes</em> across India.
           </h1>
           <p class="hero__subtitle">
-            Independent advisory for freehold bungalows, coastal pool villas, and sea-facing residences across Mumbai, New Delhi, Bengaluru, Goa, Alibaug, and Hyderabad.
+            Find a bungalow, villa or apartment with our local advisors.
           </p>
         </div>
       </div>
@@ -60,7 +60,7 @@
             </select>
           </div>
           <button class="btn btn--primary search-bar__submit" type="submit">
-            Search Properties
+            Search
           </button>
         </form>
       </div>
@@ -93,11 +93,7 @@
       <div class="container">
         <div class="section-header">
           <div class="section-header__copy">
-            <span class="eyebrow">Portfolio</span>
-            <h2 class="heading-lg" id="featured-heading">Selected Residences</h2>
-            <p class="lead-text">
-              Every home is vetted for architectural design, clear legal title, natural daylight, and neighbourhood longevity.
-            </p>
+            <h2 class="heading-lg" id="featured-heading">Selected Homes</h2>
           </div>
           <a class="link-arrow" href="pages/properties.html">
             <span>View all properties</span>
@@ -106,10 +102,10 @@
         </div>
 
         <div class="filter-tabs" id="home-collection-tabs" role="tablist" aria-label="Filter featured collection">
-          <button class="filter-tab is-active" type="button" data-collection="featured">Featured</button>
-          <button class="filter-tab" type="button" data-collection="bungalows">Bungalows</button>
-          <button class="filter-tab" type="button" data-collection="villas">Villas</button>
-          <button class="filter-tab" type="button" data-collection="residences">Apartments &amp; Penthouses</button>
+          <button class="filter-tab is-active" type="button" role="tab" aria-selected="true" data-collection="featured">Featured</button>
+          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-collection="bungalows">Bungalows</button>
+          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-collection="villas">Villas</button>
+          <button class="filter-tab" type="button" role="tab" aria-selected="false" data-collection="residences">Apartments &amp; Penthouses</button>
         </div>
 
         <div class="property-grid" id="home-featured-grid"></div>
@@ -127,19 +123,18 @@
           >
         </div>
         <div class="editorial-split__body">
-          <span class="eyebrow">The Practice</span>
-          <h2 class="heading-lg" id="practice-heading">Advisory built around design quality and clear due diligence.</h2>
+          <h2 class="heading-lg" id="practice-heading">How we select homes</h2>
           <p class="lead-text">
-            Aangan &amp; Co. works with a selective roster of residential properties each season. Every listing is presented with verified RERA or freehold title documentation, transparent pricing, and private site visits.
+            We review each home’s condition and title documents.
           </p>
           <div class="editorial-points">
             <div>
               <h3 class="editorial-point__title">Vetted Listings</h3>
-              <p class="editorial-point__desc">Reviewed for orientation, cross-ventilation, structural upkeep, and title clarity.</p>
+              <p class="editorial-point__desc">We assess daylight, ventilation and upkeep.</p>
             </div>
             <div>
               <h3 class="editorial-point__title">Regional Partners</h3>
-              <p class="editorial-point__desc">Dedicated specialists across Mumbai, New Delhi, Bengaluru, Goa, Alibaug, and Hyderabad.</p>
+              <p class="editorial-point__desc">Local advisors arrange private visits in six markets.</p>
             </div>
           </div>
           <div>
@@ -157,12 +152,10 @@
       <div class="container">
         <div class="section-header">
           <div class="section-header__copy">
-            <span class="eyebrow">Regional Desks</span>
             <h2 class="heading-lg" id="markets-heading">Explore by City</h2>
-            <p class="lead-text">Browse active residential listings across six Indian markets.</p>
           </div>
           <a class="link-arrow" href="pages/properties.html">
-            <span>Browse complete index</span>
+            <span>All properties</span>
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg>
           </a>
         </div>
@@ -174,9 +167,7 @@
     <section class="section section--compact section--surface" aria-labelledby="sell-cta-heading">
       <div class="container section-header" style="margin-bottom:0; align-items:center;">
         <div class="section-header__copy">
-          <span class="eyebrow">Owner Advisory</span>
-          <h2 class="heading-md" id="sell-cta-heading">Considering the sale of a distinctive home?</h2>
-          <p class="muted-text">Arrange a confidential market appraisal with one of our regional partners.</p>
+          <h2 class="heading-md" id="sell-cta-heading">Selling your home?</h2>
         </div>
         <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
           <a class="btn btn--primary" href="pages/contact.html?intent=Valuation">Request a Valuation</a>

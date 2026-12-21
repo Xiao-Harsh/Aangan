@@ -61,7 +61,7 @@
       if (items.length === 0) {
         items = allProps.slice(0, 6);
       }
-      gridEl.innerHTML = items.slice(0, 6).map(EstReal.ui.renderPropertyCard).join('');
+      EstReal.ui.updatePropertyGrid(gridEl, items.slice(0, 6));
     }
 
     if (tabsEl) {
@@ -69,8 +69,13 @@
         var btn = e.target.closest('[data-collection]');
         if (!btn) return;
         var active = tabsEl.querySelector('.filter-tab.is-active');
-        if (active) active.classList.remove('is-active');
+        if (active === btn) return;
+        if (active) {
+          active.classList.remove('is-active');
+          active.setAttribute('aria-selected', 'false');
+        }
         btn.classList.add('is-active');
+        btn.setAttribute('aria-selected', 'true');
         renderCollection(btn.getAttribute('data-collection'));
       });
     }

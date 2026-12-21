@@ -76,7 +76,10 @@
 
     getFavorites: function () {
       var list = readStore(KEYS.FAVORITES, []);
-      return Array.isArray(list) ? list : [];
+      if (!Array.isArray(list)) return [];
+      return list.filter(function (id) {
+        return typeof id === 'string' && id !== 'preview-listing';
+      });
     },
 
     isFavorite: function (propertyId) {
@@ -100,7 +103,11 @@
     },
 
     getCurrentUser: function () {
-      return readStore(KEYS.SESSION, null);
+      var user = readStore(KEYS.SESSION, null);
+      if (!user || typeof user !== 'object' || typeof user.name !== 'string' || typeof user.email !== 'string') {
+        return null;
+      }
+      return user;
     },
 
     login: function (email, password) {
